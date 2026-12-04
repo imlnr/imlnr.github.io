@@ -30,6 +30,7 @@ Your content lives in **`src/config/`**. These are ordinary JSON objects; edit a
 | `siteDetails.json`          | Navigation, section headings, SEO description and footer                  |
 | `presentationDetails.json`  | Text and steps in the hero and conceptual project illustrations           |
 | `processDetails.json`       | How I work: accordion steps, descriptions, diagrams and deliverables      |
+| `footerDetails.json`        | Footer text, link labels, playful interaction and rainbow visibility      |
 
 Arrays use `items`, except skills which uses `categories`. Keep each item's `id` unique. Dates use `YYYY-MM`; set `endDate` to `null` for a current role. Empty `items` arrays are supported. Keep at least one skill category and one workflow step.
 
@@ -73,6 +74,7 @@ Initial content comes from the supplied résumé and previous portfolio. Employm
 
 - Global colors, typography and responsive rules: `src/app/globals.css`.
 - Project compositions, staggered entrances, process panels and contact cards: `src/app/showcase.css`.
+- Rainbow ribbons and the illustrated footer: `src/app/landscape.css`. Set `rainbowEnabled` in `footerDetails.json` to show or hide both rainbow accents.
 - Homepage sections: `src/app/page.tsx`.
 - Interactive components: `src/components/`.
 - Typed content imports: `src/lib/content.ts`.
@@ -82,6 +84,8 @@ Initial content comes from the supplied résumé and previous portfolio. Employm
 The hero assembles on entry and responds to a mouse pointer. Featured project cards stack and gently scale back as you scroll on screens where the cards fit. On mobile, short viewports, or while reading expanded details or using keyboard controls, they return to normal flow so content stays accessible. Project details and the archive expand within the page. Skill categories and the workflow demo work with keyboard and touch. Theme and motion choices are stored locally. OS reduced-motion settings disable decorative animation, pointer tilt and smooth scrolling; the header also has a pause control. Main content remains available without JavaScript.
 
 Project previews use the original SkyDrive screenshot and explicitly labelled concept illustrations for professional work. The workflow example runs locally and never submits a real task. The process section uses native disclosures, expands horizontally on desktop and vertically on mobile, and supports keyboard controls without JavaScript. Add or remove steps in `processDetails.json`; an empty `items` array hides the section. Contact cards still open email drafts; edit their headings and descriptions in `contactDetails.json`.
+
+The hero and footer share an original interactive SVG rainbow: move the pointer across either scene and the individual dashes turn toward it, gently move aside up close, and spring back when it leaves. Touch input works without preventing page scrolling. The animation loop stops when settled or offscreen. The footer adds gently moving layered waves and a code badge that also triggers the rainbow on click, tap, or keyboard activation. All effects respect the global motion control and OS reduced-motion preference. Footer links reuse existing navigation and personal details; no additional pages or services are needed.
 
 ## Validate and build
 

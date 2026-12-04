@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { presentation, skills } from "@/lib/content";
+import { footer, presentation, skills } from "@/lib/content";
 import { Icon } from "./Icon";
 import { usePreferences } from "./Preferences";
+import { RainbowRibbon } from "./RainbowRibbon";
 
 export function HeroScene() {
   const categories = skills.slice(0, 3);
@@ -12,7 +13,8 @@ export function HeroScene() {
   const { motion } = usePreferences();
   const copy = presentation.hero;
   return (
-    <div className="hero-art">
+    <div className="hero-art" data-rainbow-stage>
+      {footer.rainbowEnabled && <RainbowRibbon className="hero-rainbow" />}
       <div className="scene-topline">
         <span className="tiny-cross">+</span>
         <span>{copy.label}</span>

@@ -9,6 +9,7 @@ import siteDetails from "@/config/siteDetails.json";
 import projectDetails from "@/config/projectDetails.json";
 import presentationDetails from "@/config/presentationDetails.json";
 import processDetails from "@/config/processDetails.json";
+import footerDetails from "@/config/footerDetails.json";
 
 type Social = { label: string; url: string; icon: string };
 type Education = {
@@ -124,6 +125,7 @@ type Presentation = {
 };
 export const contact: Contact = contactDetails;
 export const site: Site = siteDetails;
+export const footer = footerDetails;
 export const projects: Project[] = projectDetails.items;
 export const presentation: Presentation = presentationDetails;
 export const process: Omit<typeof processDetails, "items"> & {

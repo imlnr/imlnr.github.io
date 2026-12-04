@@ -7,6 +7,7 @@ import { RevealEffects } from "@/components/RevealEffects";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 import "./showcase.css";
+import "./landscape.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(personal.website),
