@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "id": "ishvara",
+      "company": "Ishvara Tech Consulting LLP",
+      "role": "Full Stack Developer",
+      "location": "Bhubaneswar, Odisha",
+      "startDate": "2025-08",
+      "endDate": null,
+      "summary": "Building the systems behind automation and AI-powered learning.",
+      "highlights": [
+        "Develop and maintain REST APIs for campaign management, scheduled publishing, analytics, and third-party integrations.",
+        "Implement BullMQ queues, workers, and scheduled jobs for multi-step background workflows.",
+        "Build role-based access control and real-time updates with Server-Sent Events across Node.js and React."
+      ],
+      "technologies": ["Node.js", "Express", "BullMQ", "React", "SSE", "RBAC"]
+    },
+    {
+      "id": "affinate",
+      "company": "Affinate",
+      "role": "Associate Software Developer",
+      "location": "Remote",
+      "startDate": "2024-06",
+      "endDate": "2025-07",
+      "summary": "Connecting visual workflows, reusable interfaces, and payment experiences.",
+      "highlights": [
+        "Developed a visual workflow platform with Next.js and ReactFlow, including custom nodes and drag-and-drop interactions.",
+        "Built meeting scheduling and slot management with Stripe and Razorpay integrations.",
+        "Created reusable frontend components and improved application state management with Redux."
+      ],
+      "technologies": ["Next.js", "ReactFlow", "Redux", "Stripe", "Razorpay"]
+    }
+  ]
+}

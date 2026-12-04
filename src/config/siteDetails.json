@@ -1,0 +1,53 @@
+{
+  "navigation": [
+    {
+      "label": "Work",
+      "href": "/#work"
+    },
+    {
+      "label": "Expertise",
+      "href": "/#expertise"
+    },
+    {
+      "label": "Experience",
+      "href": "/#experience"
+    },
+    {
+      "label": "About",
+      "href": "/#about"
+    }
+  ],
+  "seo": {
+    "title": "Laxminarayan Reddy | Full Stack Software Engineer",
+    "description": "Full-stack software engineer building web applications, AI integrations, APIs, and automation workflows with React, TypeScript, and Node.js."
+  },
+  "sections": {
+    "work": {
+      "eyebrow": "Selected work",
+      "title": "Ideas, engineered.",
+      "description": "A closer look at the products and systems I’ve worked on."
+    },
+    "expertise": {
+      "eyebrow": "Across the stack",
+      "title": "The whole picture.",
+      "description": "Good products happen when the layers work together. Explore where I contribute."
+    },
+    "experience": {
+      "eyebrow": "The journey so far",
+      "title": "Built through experience."
+    },
+    "services": {
+      "eyebrow": "Let’s work together",
+      "title": "From a problem to a product.",
+      "description": "For teams that need an engineer, and ideas that need a builder."
+    },
+    "about": {
+      "eyebrow": "Behind the code"
+    },
+    "archive": {
+      "title": "More things I’ve built",
+      "description": "Earlier explorations in full-stack development."
+    }
+  },
+  "footer": "Designed with intention. Built with Next.js & TypeScript."
+}

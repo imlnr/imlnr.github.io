@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "id": "applications",
+      "icon": "layers",
+      "title": "Web applications",
+      "description": "From responsive interfaces to authentication and connected backend features.",
+      "deliverables": [
+        "Product dashboards",
+        "Full-stack applications",
+        "Reusable UI systems"
+      ]
+    },
+    {
+      "id": "integrations",
+      "icon": "workflow",
+      "title": "APIs & automation",
+      "description": "Connect your tools and move repetitive work into dependable background workflows.",
+      "deliverables": [
+        "Third-party integrations",
+        "Scheduled workflows",
+        "Real-time updates"
+      ]
+    },
+    {
+      "id": "ai",
+      "icon": "sparkles",
+      "title": "AI-powered features",
+      "description": "Bring AI assistance into the workflows your customers already use.",
+      "deliverables": [
+        "AI chat experiences",
+        "LLM API integrations",
+        "Application workflows"
+      ]
+    }
+  ]
+}

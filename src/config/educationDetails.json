@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "id": "jnu",
+      "institution": "Jaipur National University",
+      "qualification": "B.Tech · Computer Science",
+      "location": "Jaipur, Rajasthan",
+      "startDate": "2019-08",
+      "endDate": "2023-05"
+    },
+    {
+      "id": "masai",
+      "institution": "Masai School",
+      "qualification": "Full Stack Web Development",
+      "location": "Bengaluru, Karnataka",
+      "startDate": "2023-10",
+      "endDate": "2024-08"
+    }
+  ]
+}
