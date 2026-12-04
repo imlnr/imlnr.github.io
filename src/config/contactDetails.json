@@ -1,14 +1,15 @@
 {
-  "heading": [
-    "Good things start",
-    "with a conversation."
-  ],
+  "heading": ["Good things start", "with a conversation."],
   "description": "Have a role in mind or a product to build? I’d love to hear what you’re working on.",
   "emailLabel": "Email me",
   "copyLabel": "Copy email",
   "copiedLabel": "Email copied",
   "phone": "+918917410020",
-  "showPhone": false,
+  "phoneDisplay": "+91 89174 10020",
+  "phoneLabel": "Call me",
+  "showPhone": true,
+  "showWhatsApp": true,
+  "whatsappLabel": "Chat on WhatsApp",
   "options": [
     {
       "id": "role",

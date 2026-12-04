@@ -64,9 +64,9 @@ Copy an existing project object, give it a unique `id` and `slug`, and edit its 
 
 ### Images, résumé and contact
 
-Put assets in `public/`, but omit `public` in JSON paths. The résumé is at `public/documents/Laxminarayan-Reddy-Resume.pdf` and the portrait is at `public/images/portrait.webp`. Replace the files or update their paths in `personalDetails.json`.
+Put assets in `public/`, but omit `public` in JSON paths. The résumé is at `public/documents/Laxminarayan-Reddy-Resume.pdf` and the portrait is at `public/images/portrait.webp`. Replace the files or update their paths in `personalDetails.json`. All résumé links use the native `download` attribute; `resumeDownloadName` controls the saved filename and `resumeLabel` controls the shared label. Social links, including LeetCode, are editable in the same config and appear in the hero, contact section and footer.
 
-Contact buttons open an email draft with a subject and optional template; they do not submit a form or require a backend. The email-copy control provides a fallback message if clipboard access is unavailable. `showPhone` controls whether the phone appears on the page. Content bundled into a public website is not private: remove values you do not want distributed, even when a display flag is false.
+Contact buttons open an email draft with a subject and optional template; they do not submit a form or require a backend. The email-copy control provides a fallback message if clipboard access is unavailable. In `contactDetails.json`, `phone` is the international number used for calls and WhatsApp; `phoneDisplay` is its readable label. `showPhone` and `showWhatsApp` independently control their links in the contact section and footer. WhatsApp opens a chat without sending a message. Content bundled into a public website is not private: remove values you do not want distributed, even when a display flag is false.
 
 Initial content comes from the supplied résumé and previous portfolio. Employment dates follow the résumé. Professional project illustrations are conceptual, not product screenshots. Review these details before publishing. No performance metrics or client testimonials have been invented.
 

@@ -61,9 +61,9 @@ export default function Home() {
                 {social.label}
               </a>
             ))}
-            <span className="social-divider" />
-            <a href={personal.resume} target="_blank" rel="noreferrer">
-              View résumé
+            <a href={personal.resume} download={personal.resumeDownloadName}>
+              <Icon name="download" size={17} />
+              {personal.resumeLabel}
             </a>
           </div>
         </div>

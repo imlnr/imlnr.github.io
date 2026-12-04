@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { contact, emailLink, personal } from "@/lib/content";
 import { Icon } from "./Icon";
+import { ContactChannels } from "./ContactChannels";
 
 export function Contact() {
   const [status, setStatus] = useState("");
@@ -93,11 +94,7 @@ export function Contact() {
             </a>
           ))}
         </nav>
-        {contact.showPhone && (
-          <a className="phone-link" href={`tel:${contact.phone}`}>
-            {contact.phone}
-          </a>
-        )}
+        <ContactChannels />
       </div>
     </section>
   );

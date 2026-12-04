@@ -67,8 +67,8 @@ export function SiteHeader() {
           <a
             className="button button-small header-resume"
             href={personal.resume}
-            target="_blank"
-            rel="noreferrer"
+            download={personal.resumeDownloadName}
+            aria-label={personal.resumeLabel}
           >
             Résumé <Icon name="download" size={15} />
           </a>
@@ -99,8 +99,12 @@ export function SiteHeader() {
         <a href="/#contact" onClick={() => setOpen(false)}>
           Contact
         </a>
-        <a href={personal.resume} target="_blank" rel="noreferrer">
-          View résumé
+        <a
+          href={personal.resume}
+          download={personal.resumeDownloadName}
+          onClick={() => setOpen(false)}
+        >
+          {personal.resumeLabel}
         </a>
       </nav>
     </header>

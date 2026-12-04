@@ -749,6 +749,7 @@
 }
 .contact-socials {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 28px;
 }
@@ -762,6 +763,53 @@
 }
 .contact-socials a:hover {
   color: var(--blue);
+}
+.hero-socials {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+.hero-socials a {
+  min-height: 36px;
+}
+.contact-channels {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.contact-channels a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.contact-channels a:hover {
+  color: var(--cyan);
+  border-color: var(--blue);
+}
+.contact-channels svg {
+  flex-shrink: 0;
+  color: var(--blue);
+}
+.footer-contact-channels {
+  justify-content: flex-start;
+  gap: 9px;
+  margin-top: 14px;
+}
+.footer-contact-channels a {
+  font-size: 13px;
+  padding-inline: 10px;
 }
 
 /* Sequence entrances without hiding the server-rendered content by default. */

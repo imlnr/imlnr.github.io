@@ -8,6 +8,8 @@
   "website": "https://imlnr.github.io",
   "email": "laxminarayanr2002@gmail.com",
   "resume": "/documents/Laxminarayan-Reddy-Resume.pdf",
+  "resumeDownloadName": "Laxminarayan-Reddy-Resume.pdf",
+  "resumeLabel": "Download résumé",
   "portrait": "/images/portrait.webp",
   "hero": {
     "eyebrow": "Full-stack engineer · Based in India",
@@ -34,6 +36,11 @@
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/imlnr",
       "icon": "linkedin"
+    },
+    {
+      "label": "LeetCode",
+      "url": "https://leetcode.com/u/imlnr/",
+      "icon": "leetcode"
     }
   ]
 }

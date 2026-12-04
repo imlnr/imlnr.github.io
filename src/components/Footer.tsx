@@ -1,6 +1,7 @@
 import { emailLink, footer, personal, process, site } from "@/lib/content";
 import { Icon } from "./Icon";
 import { FooterScene } from "./FooterScene";
+import { ContactChannels } from "./ContactChannels";
 
 export function Footer() {
   return (
@@ -24,6 +25,10 @@ export function Footer() {
               <a className="footer-email" href={emailLink()}>
                 {personal.email}
               </a>
+              <ContactChannels
+                className="footer-contact-channels"
+                label="Footer direct contact"
+              />
             </div>
             <nav className="footer-link-column" aria-label="Footer navigation">
               <h3>{footer.navigationHeading}</h3>
@@ -53,7 +58,7 @@ export function Footer() {
                   {social.label}
                 </a>
               ))}
-              <a href={personal.resume} target="_blank" rel="noreferrer">
+              <a href={personal.resume} download={personal.resumeDownloadName}>
                 <Icon name="download" size={17} />
                 {footer.resumeLabel}
               </a>
