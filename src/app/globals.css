@@ -503,6 +503,8 @@ ul {
       color-mix(in srgb, var(--teal) 6%, transparent),
       transparent 60%
     );
+  /* Fade the glow before its box ends, including on narrow screens. */
+  mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
   pointer-events: none;
 }
 .hero-copy {
@@ -565,7 +567,8 @@ ul {
   margin-inline: -4px;
 }
 .hero-art {
-  overflow: clip;
+  /* Leave room for rotated artwork and its shadows without cutting an edge. */
+  overflow: visible;
   position: relative;
   min-width: 0;
   margin-top: 8px;
@@ -613,7 +616,8 @@ ul {
   left: 7%;
   top: 65px;
   width: 90%;
-  height: 280px;
+  height: auto;
+  aspect-ratio: 9 / 5;
   border: 1px solid var(--line);
   border-radius: 50%;
   transform: rotate(-30deg);
@@ -2025,7 +2029,7 @@ a.certification:hover .certification-title {
 @keyframes panel-assemble {
   from {
     opacity: 0;
-    translate: 30px 35px;
+    translate: var(--panel-entry-x, 30px) 35px;
     filter: blur(3px);
   }
   to {
@@ -2479,6 +2483,7 @@ html[data-motion="off"] .scene-stack {
     height: 350px;
   }
   .scene-panel {
+    --panel-entry-x: 0px;
     width: 77%;
     max-width: 310px;
     left: 4%;

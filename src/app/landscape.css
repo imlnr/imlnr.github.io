@@ -11,9 +11,9 @@
   filter: brightness(1.08);
 }
 .hero-rainbow {
-  width: 115%;
+  width: 100%;
   height: auto;
-  left: -7%;
+  left: 0;
   top: 42px;
   opacity: 1;
   transform: rotate(-14deg);
