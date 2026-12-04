@@ -12,6 +12,7 @@ import {
 import { HeroScene } from "@/components/HeroScene";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { ProjectDetails } from "@/components/ProjectDetails";
+import { ProjectStack } from "@/components/ProjectStack";
 import { Expertise } from "@/components/Expertise";
 import { Contact } from "@/components/Contact";
 import { Icon } from "@/components/Icon";
@@ -105,7 +106,7 @@ export default function Home() {
         aria-label="Selected work"
       >
         <SectionHeading content={site.sections.work} number="01" />
-        <div className="featured-projects">
+        <ProjectStack>
           {featured.map((project, index) => (
             <article
               id={`project-${project.slug}`}
@@ -148,7 +149,7 @@ export default function Home() {
               <ProjectDetails project={project} />
             </article>
           ))}
-        </div>
+        </ProjectStack>
         {archived.length > 0 && (
           <details className="project-archive" data-reveal>
             <summary>

@@ -852,6 +852,19 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 28px;
+  isolation: isolate;
+  overflow-anchor: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"])
+    .featured-projects[data-stack-active="true"] > .project-card {
+    position: sticky;
+    top: var(--stack-top);
+    z-index: var(--stack-order);
+    transform: scale(var(--stack-scale, 1));
+    transform-origin: center top;
+    box-shadow: 0 -12px 48px #00000018;
+  }
 }
 .project-card {
   display: grid;
