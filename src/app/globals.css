@@ -34,36 +34,66 @@
   --font-heading: "Space Grotesk", Arial, sans-serif;
 }
 :root {
-  --bg: #080c14;
-  --surface: #0d1421;
-  --panel: #111c2d;
-  --elevated: #17243a;
-  --text: #f2f6ff;
-  --muted: #a4b4cd;
-  --subtle: #778ba8;
-  --blue: #6ca4ff;
-  --cyan: #67e8f9;
-  --line: #ffffff14;
-  --line-strong: #ffffff26;
-  --glow: #2876ff18;
-  --header: #080c14e8;
+  --bg: #0b0e14;
+  --surface: #111923;
+  --panel: #162538;
+  --elevated: #20334c;
+  --text: #f3f6fc;
+  --muted: #b6c4d7;
+  --subtle: #90a3bd;
+  --blue: #75a9ff;
+  --cyan: #34d3eb;
+  --teal: #35d0b5;
+  --green: #34d399;
+  --amber: #e9b75f;
+  --accent: var(--blue);
+  --line: #9bb8e31c;
+  --line-strong: #9bb8e338;
+  --glow: #2563eb1f;
+  --header: #0b0e14ed;
+  --button-fill: #2563eb;
+  --button-hover: #1d4ed8;
+  --button-text: #ffffff;
+  --footer-ground: #102a3b;
+  --footer-back: #203958;
+  --footer-middle: #145064;
+  --rainbow-violet: #c978ff;
+  --rainbow-indigo: #7061ff;
+  --rainbow-blue: #2585ff;
+  --rainbow-cyan: #00dcff;
+  --rainbow-green: #00e889;
+  --rainbow-amber: #ffda00;
+  --rainbow-pink: #ff246f;
   --shadow: 0 25px 70px #0005;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #f5f7fc;
+  --bg: #f8faff;
   --surface: #fff;
-  --panel: #eaf0fa;
-  --elevated: #e0e9f8;
-  --text: #101d33;
-  --muted: #53627b;
-  --subtle: #5b6f8b;
-  --blue: #245fc4;
-  --cyan: #087b93;
-  --line: #10274b17;
-  --line-strong: #10274b2e;
-  --glow: #2864df0e;
-  --header: #f5f7fced;
+  --panel: #ebf1ff;
+  --elevated: #dfe9ff;
+  --text: #13213a;
+  --muted: #415571;
+  --subtle: #546985;
+  --blue: #2459c4;
+  --cyan: #006d85;
+  --teal: #006e60;
+  --green: #076b4c;
+  --amber: #805500;
+  --line: #254e891c;
+  --line-strong: #254e893b;
+  --glow: #2563eb14;
+  --header: #f8faffed;
+  --footer-ground: #e3f1fa;
+  --footer-back: #c7d9ef;
+  --footer-middle: #a8e0e9;
+  --rainbow-violet: #a747eb;
+  --rainbow-indigo: #5741f5;
+  --rainbow-blue: #2564ef;
+  --rainbow-cyan: #009eca;
+  --rainbow-green: #00a76f;
+  --rainbow-amber: #e4a900;
+  --rainbow-pink: #f31d68;
   --shadow: 0 25px 70px #1a3d7d14;
   color-scheme: light;
 }
@@ -83,8 +113,8 @@ body {
   line-height: 1.7;
 }
 ::selection {
-  background: #6ca4ff55;
-  color: var(--text);
+  background: var(--blue);
+  color: var(--bg);
 }
 a,
 button {
@@ -170,13 +200,13 @@ ul {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: var(--blue);
+  color: var(--accent);
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .section-number {
-  color: var(--subtle);
+  color: var(--accent);
   font-size: 11px;
   border-right: 1px solid var(--line-strong);
   padding-right: 12px;
@@ -222,15 +252,15 @@ ul {
   background: var(--glow);
 }
 .button-primary {
-  background: #7cadff;
-  color: #09172b;
-  border-color: #7cadff;
-  box-shadow: 0 0 25px #6ca4ff0d;
+  background: var(--button-fill);
+  color: var(--button-text);
+  border-color: var(--button-fill);
+  box-shadow: 0 6px 24px #2563eb2e;
 }
 .button-primary:hover {
-  background: #9ac0ff;
-  border-color: #9ac0ff;
-  box-shadow: 0 5px 30px #6ca4ff25;
+  background: var(--button-hover);
+  border-color: var(--button-hover);
+  box-shadow: 0 8px 28px #2563eb4a;
 }
 .button-small {
   min-height: 38px;
@@ -373,7 +403,17 @@ ul {
   position: absolute;
   inset: 0 -30px;
   z-index: -1;
-  background: radial-gradient(ellipse at 85% 40%, var(--glow), transparent 60%);
+  background:
+    radial-gradient(
+      ellipse at 85% 35%,
+      color-mix(in srgb, var(--blue) 9%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 65% 70%,
+      color-mix(in srgb, var(--teal) 6%, transparent),
+      transparent 60%
+    );
   pointer-events: none;
 }
 .hero-copy {
@@ -417,7 +457,7 @@ ul {
   gap: 20px;
   align-items: center;
   margin-top: 29px;
-  color: var(--subtle);
+  color: var(--muted);
   font-size: 12px;
 }
 .hero-socials a {
@@ -857,7 +897,8 @@ ul {
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"])
-    .featured-projects[data-stack-active="true"] > .project-card {
+    .featured-projects[data-stack-active="true"]
+    > .project-card {
     position: sticky;
     top: var(--stack-top);
     z-index: var(--stack-order);
@@ -923,9 +964,9 @@ ul {
 }
 .tech-list span {
   font-size: 10px;
-  color: var(--muted);
-  background: var(--glow);
-  border: 1px solid var(--line);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   border-radius: 4px;
   padding: 4px 8px;
   line-height: 1.4;
@@ -1365,10 +1406,10 @@ ul {
   place-items: center;
   width: 54px;
   height: 54px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   border-radius: 11px;
-  background: var(--glow);
-  color: var(--blue);
+  background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+  color: var(--accent);
 }
 .expertise-content h3 {
   font-size: 29px;
@@ -1435,16 +1476,16 @@ ul {
   background: var(--subtle);
 }
 .timeline-dot.current {
-  background: var(--cyan);
-  box-shadow: 0 0 0 4px #67e8f913;
+  background: var(--green);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 15%, transparent);
 }
 .current-label {
   font-size: 9px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--cyan);
-  border: 1px solid #67e8f933;
-  background: #67e8f906;
+  color: var(--green);
+  border: 1px solid color-mix(in srgb, var(--green) 35%, transparent);
+  background: color-mix(in srgb, var(--green) 8%, transparent);
   padding: 3px 7px;
   border-radius: 3px;
   margin-top: 5px;
@@ -1453,7 +1494,7 @@ ul {
   font-size: 27px;
 }
 .company {
-  color: var(--blue);
+  color: var(--accent);
   margin-top: 9px;
   font-size: 14px;
 }
@@ -1499,8 +1540,12 @@ ul {
 }
 .service-card {
   padding: 29px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 10%, var(--surface)),
+    var(--surface) 75%
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--surface));
   border-radius: 10px;
   transition:
     transform 0.25s,
@@ -1508,7 +1553,7 @@ ul {
 }
 .service-card:hover {
   transform: translateY(-5px);
-  border-color: var(--line-strong);
+  border-color: var(--accent);
 }
 .service-top {
   display: flex;
@@ -1550,7 +1595,7 @@ ul {
   align-items: center;
 }
 .service-card li svg {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 /* About and contact */
@@ -1588,7 +1633,7 @@ ul {
   object-fit: cover;
   object-position: center;
   border-radius: 6px;
-  filter: saturate(0.75);
+  filter: none;
 }
 .portrait-caption {
   padding: 15px 12px 8px;

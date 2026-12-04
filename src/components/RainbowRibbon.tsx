@@ -4,13 +4,13 @@ import { useEffect, useRef } from "react";
 import { usePreferences } from "./Preferences";
 
 const colors = [
-  "#b39aff",
-  "#8a86ff",
-  "#6ca4ff",
-  "#67e8f9",
-  "#8cdda4",
-  "#f2ce76",
-  "#ed8fae",
+  "var(--rainbow-violet)",
+  "var(--rainbow-indigo)",
+  "var(--rainbow-blue)",
+  "var(--rainbow-cyan)",
+  "var(--rainbow-green)",
+  "var(--rainbow-amber)",
+  "var(--rainbow-pink)",
 ];
 
 // Separate dashes let the rainbow respond locally to the pointer, like a field

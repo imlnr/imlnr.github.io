@@ -10,7 +10,7 @@ export function Expertise() {
     skills.find((category) => category.id === activeId) ?? skills[0];
   if (!active) return null;
   return (
-    <div className="expertise-panel" data-reveal>
+    <div className="expertise-panel" data-category={active.id} data-reveal>
       <div
         className="expertise-tabs"
         role="group"

@@ -1,8 +1,208 @@
-/* Project presentation: all colors come from the existing theme. */
+/* Color roles share the theme tokens in globals.css, including light mode. */
+#work,
+#about,
+#contact {
+  --accent: var(--blue);
+}
+#expertise {
+  --accent: var(--cyan);
+}
+#experience {
+  --accent: var(--blue);
+}
+#services {
+  --accent: var(--teal);
+}
+#process {
+  --accent: var(--blue);
+}
+.project-card,
+.service-card,
+.process-panel,
+.contact-card {
+  --accent: var(--blue);
+}
+.project-learning,
+.service-card:nth-child(2),
+.process-panel:nth-child(2),
+.contact-card:nth-child(2) {
+  --accent: var(--teal);
+}
+.project-workflow,
+.service-card:nth-child(1) {
+  --accent: var(--cyan);
+}
+.service-card:nth-child(3) {
+  --accent: var(--blue);
+}
+.process-panel:nth-child(4) {
+  --accent: var(--teal);
+}
+.process-panel:nth-child(3) {
+  --accent: var(--blue);
+}
+.hero-eyebrow .status-dot {
+  background: var(--green);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--green) 45%, transparent);
+}
+.desktop-nav a:nth-child(2) {
+  --accent: var(--cyan);
+}
+.desktop-nav a:nth-child(3) {
+  --accent: var(--teal);
+}
+.desktop-nav a:nth-child(4) {
+  --accent: var(--blue);
+}
+.desktop-nav a:hover,
+.desktop-nav a:focus-visible {
+  color: var(--accent);
+}
+.desktop-nav a:after {
+  background: var(--accent);
+  height: 2px;
+}
+:is(.hero-socials, .contact-socials, .footer-link-column)
+  a[href*="github.com"] {
+  --accent: var(--muted);
+}
+:is(.hero-socials, .contact-socials, .footer-link-column)
+  a[href*="linkedin.com"] {
+  --accent: var(--blue);
+}
+:is(.hero-socials, .contact-socials, .footer-link-column)
+  a[href*="leetcode.com"] {
+  --accent: var(--amber);
+}
+:is(.hero-socials, .contact-socials, .footer-link-column) a[download] {
+  --accent: var(--cyan);
+}
+:is(.hero-socials, .contact-socials, .footer-link-column) a svg,
+:is(.hero-socials, .contact-socials, .footer-link-column) a:hover {
+  color: var(--accent);
+}
+
+/* Each illustrated layer has a distinct accent; its text stays readable. */
+.scene-panel {
+  --scene-accent: #75a9ff;
+  border-color: color-mix(in srgb, var(--scene-accent) 50%, #162538);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--scene-accent) 20%, #122134),
+    #101c2d 85%
+  );
+}
+.scene-panel-1 {
+  --scene-accent: #34d3eb;
+}
+.scene-panel-2 {
+  --scene-accent: #35d0b5;
+}
+.scene-panel.is-active {
+  border-color: var(--scene-accent);
+  box-shadow:
+    -8px 20px 38px #0005,
+    0 0 30px color-mix(in srgb, var(--scene-accent) 22%, transparent);
+  filter: none;
+}
+.scene-panel .panel-top > svg,
+.scene-panel .node-icon {
+  color: var(--scene-accent);
+}
+.scene-panel .node-icon {
+  background: color-mix(in srgb, var(--scene-accent) 12%, #101c2d);
+  border-color: color-mix(in srgb, var(--scene-accent) 50%, transparent);
+}
+.scene-panel .panel-top,
+.scene-panel .panel-bottom {
+  color: #b6c8e5;
+}
+.mini-chart i {
+  background: linear-gradient(#75a9ff, #75a9ff40);
+  border-color: #a1c5ff;
+}
+.mini-chart i:last-child {
+  background: linear-gradient(#34d3eb, #34d3eb40);
+}
+.api-demo > div:last-child code {
+  color: #24e5a4;
+}
+.scene-options button:nth-child(2) {
+  --accent: var(--cyan);
+}
+.scene-options button:nth-child(3) {
+  --accent: var(--teal);
+}
+.scene-options button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+.scene-options button[aria-pressed="true"] > span {
+  background: var(--accent);
+}
+.header-resume {
+  border-color: color-mix(in srgb, var(--blue) 45%, transparent);
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+}
+.expertise-panel {
+  --accent: var(--blue);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--surface));
+}
+.expertise-panel[data-category="backend"] {
+  --accent: var(--cyan);
+}
+.expertise-panel[data-category="automation"] {
+  --accent: var(--teal);
+}
+.expertise-content {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 8%, var(--surface)),
+    var(--surface) 75%
+  );
+}
+.expertise-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+}
+.expertise-tabs button[aria-pressed="true"] svg,
+.expertise-example .mono {
+  color: var(--accent);
+}
+.expertise-tabs button[aria-pressed="true"] .tab-dot {
+  background: var(--accent);
+}
+.services-section {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    color-mix(in srgb, var(--teal) 9%, transparent),
+    transparent 75%
+  );
+}
+.education-dot {
+  background: var(--teal);
+}
+.certification {
+  color: var(--amber);
+  border-color: color-mix(in srgb, var(--amber) 30%, var(--surface));
+  background: color-mix(in srgb, var(--amber) 6%, var(--surface));
+}
+.contact-section .gradient-text {
+  background-image: linear-gradient(100deg, var(--blue), var(--cyan));
+}
+.contact-glow {
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--teal) 12%, transparent),
+    transparent 70%
+  );
+}
+
+/* Project presentation */
 .section-heading {
   margin-bottom: 52px;
   padding-bottom: 30px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
 }
 .section-heading h2 {
   font-size: clamp(38px, 4.7vw, 64px);
@@ -24,7 +224,12 @@
   grid-template-rows: auto auto auto;
   min-height: 0;
   border-radius: 20px;
-  border-color: var(--line-strong);
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--surface));
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--accent) 7%, var(--surface)),
+    var(--surface) 65%
+  );
 }
 .featured-projects[data-stack-active="true"] > .project-card {
   opacity: 1;
@@ -42,7 +247,7 @@
 }
 .project-identity .eyebrow {
   font-size: 12px;
-  color: var(--blue);
+  color: var(--accent);
 }
 .work-section .project-info h3 {
   font-size: clamp(28px, 3.2vw, 42px);
@@ -82,6 +287,14 @@
   background-size: 32px 32px;
   padding: 0;
   min-height: 0;
+  background-color: color-mix(in srgb, var(--accent) 16%, var(--panel));
+}
+.work-section .project-art:before {
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    transparent,
+    color-mix(in srgb, var(--accent) 8%, var(--panel)) 90%
+  );
 }
 .work-section .project-details {
   border-top: 0;
@@ -89,6 +302,11 @@
 .work-section .project-details > summary {
   min-height: 54px;
   padding: 15px 34px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+.work-section .project-details > summary:hover {
+  background: color-mix(in srgb, var(--accent) 15%, var(--surface));
 }
 .project-preview {
   position: relative;
@@ -121,7 +339,7 @@
   font-size: 12px;
 }
 .preview-brand svg {
-  color: var(--blue);
+  color: var(--accent);
 }
 .preview-label {
   font:
@@ -219,7 +437,12 @@
 }
 .assistant-preview {
   padding: 15px 18px;
-  border-color: color-mix(in srgb, var(--blue) 40%, var(--line));
+  border-color: color-mix(in srgb, var(--teal) 50%, var(--surface));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--teal) 12%, var(--surface)),
+    var(--surface)
+  );
 }
 .assistant-heading {
   display: flex;
@@ -232,8 +455,8 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  background: var(--glow);
-  color: var(--cyan);
+  background: color-mix(in srgb, var(--teal) 18%, var(--surface));
+  color: var(--teal);
   border-radius: 8px;
   flex-shrink: 0;
 }
@@ -280,7 +503,7 @@
   color: var(--muted);
 }
 .access-preview > span svg {
-  color: var(--cyan);
+  color: var(--green);
 }
 .access-preview > div {
   display: flex;
@@ -291,8 +514,8 @@
 .access-preview > div > span {
   font-size: 11px;
   padding: 3px 9px;
-  background: var(--glow);
-  color: var(--blue);
+  background: color-mix(in srgb, var(--green) 9%, var(--surface));
+  color: var(--green);
   border: 1px solid var(--line);
   border-radius: 20px;
 }
@@ -392,7 +615,7 @@
 .task-progress > span {
   display: block;
   height: 100%;
-  background: var(--blue);
+  background: linear-gradient(90deg, var(--cyan), var(--green));
   transition: width 0.5s ease;
 }
 .workflow-inspector .run-flow {
@@ -478,9 +701,9 @@
 .process-panel {
   flex: 1 1 0;
   min-width: 0;
-  border: 1px solid var(--line-strong);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--surface));
   border-radius: 14px;
-  background: var(--surface);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
   overflow: hidden;
   transition:
     flex 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -488,8 +711,12 @@
 }
 .process-panel[open] {
   flex: 6 1 0;
-  background: var(--panel);
-  border-color: color-mix(in srgb, var(--blue) 50%, var(--line));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 12%, var(--surface)),
+    var(--surface) 80%
+  );
+  border-color: var(--accent);
 }
 .process-panel > summary {
   display: flex;
@@ -517,7 +744,7 @@
   color: var(--muted);
 }
 .process-icon {
-  color: var(--blue);
+  color: var(--accent);
   display: grid;
   place-items: center;
 }
@@ -541,7 +768,7 @@
 }
 .process-panel[open] .process-toggle {
   transform: rotate(45deg);
-  color: var(--blue);
+  color: var(--accent);
 }
 .process-body {
   padding: 24px 28px 28px;
@@ -579,7 +806,7 @@
   padding: 12px;
   border: 1px solid var(--line-strong);
   border-radius: 12px;
-  color: var(--cyan);
+  color: var(--accent);
   background: var(--surface);
 }
 .process-node > span {
@@ -611,7 +838,7 @@
   color: var(--muted);
 }
 .process-body li svg {
-  color: var(--blue);
+  color: var(--accent);
 }
 @keyframes process-enter {
   from {
@@ -640,7 +867,7 @@
 .portrait-orbits span {
   position: absolute;
   inset: 0;
-  border: 1px dashed color-mix(in srgb, var(--blue) 25%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--teal) 55%, transparent);
   border-radius: 50%;
   animation: portrait-orbit 45s linear infinite;
 }
@@ -700,9 +927,13 @@
   display: flex;
   flex-direction: column;
   padding: 28px 32px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--surface));
   border-radius: 14px;
-  background: var(--surface);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 12%, var(--surface)),
+    var(--surface) 85%
+  );
   transition:
     translate 0.3s,
     border-color 0.3s,
@@ -710,17 +941,17 @@
 }
 .contact-card:hover {
   translate: 0 -5px;
-  border-color: var(--blue);
-  background: var(--panel);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
 }
 .contact-card-top {
   display: flex;
   justify-content: space-between;
   gap: 14px;
-  color: var(--blue);
+  color: var(--accent);
 }
 .contact-card-top .eyebrow {
-  color: var(--subtle);
+  color: var(--accent);
   font-size: 11px;
 }
 .contact-card h3 {
@@ -740,7 +971,7 @@
   gap: 12px;
   padding-top: 22px;
   margin-top: auto;
-  color: var(--blue);
+  color: var(--accent);
   font-size: 14px;
 }
 .contact-section .email-row {
@@ -779,28 +1010,32 @@
   margin-top: 20px;
 }
 .contact-channels a {
+  --accent: var(--cyan);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
   min-height: 44px;
   padding: 9px 14px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--surface));
   border-radius: 9px;
-  background: var(--surface);
-  color: var(--muted);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  color: var(--text);
   font-size: 14px;
   transition:
     color 0.2s,
     border-color 0.2s;
 }
 .contact-channels a:hover {
-  color: var(--cyan);
-  border-color: var(--blue);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.contact-channels a[href^="https://wa.me/"] {
+  --accent: var(--green);
 }
 .contact-channels svg {
   flex-shrink: 0;
-  color: var(--blue);
+  color: var(--accent);
 }
 .footer-contact-channels {
   justify-content: flex-start;

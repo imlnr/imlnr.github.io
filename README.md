@@ -72,7 +72,8 @@ Initial content comes from the supplied résumé and previous portfolio. Employm
 
 ## Design and behavior
 
-- Global colors, typography and responsive rules: `src/app/globals.css`.
+- Global colors, typography and responsive rules: `src/app/globals.css`. Dark and light themes have separate accent and rainbow tokens in the two `:root` blocks.
+- Section and component color roles: the opening block of `src/app/showcase.css`. Navy surfaces, blue headings and actions, and teal/cyan accents form the main palette. Green and amber are reserved for status and small identifying details. The decorative rainbow uses its own colors; footer landscape colors use the shared theme tokens.
 - Project compositions, staggered entrances, process panels and contact cards: `src/app/showcase.css`.
 - Rainbow ribbons and the illustrated footer: `src/app/landscape.css`. Set `rainbowEnabled` in `footerDetails.json` to show or hide both rainbow accents.
 - Homepage sections: `src/app/page.tsx`.
