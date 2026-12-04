@@ -1707,29 +1707,47 @@ ul {
   display: block;
   margin-top: 4px;
 }
-.certification {
+.certifications-list {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.certifications-list > li {
+  min-width: 0;
+  max-width: 100%;
+}
+.certification {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  margin-top: 24px;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
   border: 1px solid var(--line);
   background: var(--surface);
-  border-radius: 7px;
-  color: var(--blue);
-}
-.certification strong,
-.certification a {
-  font-size: 11px;
-  font-weight: 400;
+  border-radius: 8px;
   color: var(--text);
-  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
 }
-.certification span {
-  color: var(--subtle);
-  font-size: 10px;
-  display: block;
-  margin-top: 3px;
+.certification > svg {
+  color: var(--amber);
+}
+.certification-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+a.certification:hover {
+  border-color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 12%, var(--surface));
+}
+a.certification:hover .certification-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .contact-section {
   position: relative;
@@ -2942,9 +2960,6 @@ html[data-motion="off"] .scene-stack {
 .experience-date,
 .education-item .mono,
 .portrait-caption > span:last-child,
-.certification strong,
-.certification a,
-.certification span,
 .contact-section .eyebrow,
 .site-footer p,
 .footer-socials a,

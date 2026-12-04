@@ -109,6 +109,12 @@ export function Icon({
     ),
     plus: <path d="M12 5v14M5 12h14" />,
     expand: <path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6" />,
+    external: (
+      <>
+        <path d="M14 3h7v7m0-7L10 14" />
+        <path d="M10 3H3v18h18v-7" />
+      </>
+    ),
   };
   return (
     <svg

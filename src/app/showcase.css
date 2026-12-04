@@ -183,7 +183,6 @@
   background: var(--teal);
 }
 .certification {
-  color: var(--amber);
   border-color: color-mix(in srgb, var(--amber) 30%, var(--surface));
   background: color-mix(in srgb, var(--amber) 6%, var(--surface));
 }

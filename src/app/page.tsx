@@ -319,21 +319,43 @@ export default function Home() {
                 </div>
               </div>
             ))}
-            {certifications.map((item) => (
-              <div className="certification" key={item.id}>
-                <Icon name="shield" size={20} />
-                <div>
-                  {item.url ? (
-                    <a href={item.url} target="_blank" rel="noreferrer">
-                      {item.title}
-                    </a>
-                  ) : (
-                    <strong>{item.title}</strong>
-                  )}
-                  <span>{item.issuer}</span>
-                </div>
-              </div>
-            ))}
+            {certifications.length > 0 && (
+              <ul className="certifications-list" aria-label="Certifications">
+                {certifications.map((item) => {
+                  const content = (
+                    <>
+                      <Icon name="shield" size={16} />
+                      <span className="certification-title">{item.title}</span>
+                    </>
+                  );
+                  return (
+                    <li key={item.id}>
+                      {item.url ? (
+                        <a
+                          className="certification"
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={`${item.issuer} · Opens in a new tab`}
+                          aria-label={`${item.title}, ${item.issuer} (opens in a new tab)`}
+                        >
+                          {content}
+                          <Icon name="external" size={14} />
+                        </a>
+                      ) : (
+                        <span
+                          className="certification"
+                          title={item.issuer}
+                          aria-label={`${item.title}, ${item.issuer}`}
+                        >
+                          {content}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
         </div>
       </section>
