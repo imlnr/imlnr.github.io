@@ -1,0 +1,60 @@
+{
+  "hero": {
+    "label": "Connected by design",
+    "hint": "Explore the layers",
+    "footer": "One product. Every layer.",
+    "interfaceTitle": "Thoughtful interfaces",
+    "interfaceLabels": ["Design", "Build", "Refine"],
+    "apiLines": ["GET /api/possibilities", "auth: verified", "status: 200 OK"],
+    "automationLabels": ["Trigger", "Process", "Deliver"]
+  },
+  "learning": {
+    "eyebrow": "Learning, connected",
+    "title": "A little guidance. A lot of possibility.",
+    "features": [
+      {
+        "icon": "layers",
+        "label": "Courses & onboarding",
+        "detail": "A clear path forward"
+      },
+      {
+        "icon": "spark",
+        "label": "AI assistance",
+        "detail": "Support in the workflow"
+      },
+      {
+        "icon": "shield",
+        "label": "Role-based access",
+        "detail": "The right tools for each role"
+      }
+    ],
+    "caption": "Concept illustration · Learning platform capabilities"
+  },
+  "workflow": {
+    "eyebrow": "From request to result",
+    "title": "The work behind the workflow.",
+    "steps": [
+      {
+        "label": "Request",
+        "icon": "code",
+        "description": "A campaign task enters the system."
+      },
+      {
+        "label": "Queue",
+        "icon": "layers",
+        "description": "The task is queued for background processing."
+      },
+      {
+        "label": "Worker",
+        "icon": "workflow",
+        "description": "A worker processes the scheduled task."
+      },
+      {
+        "label": "Result",
+        "icon": "check",
+        "description": "The background task reaches its result."
+      }
+    ],
+    "caption": "Interactive concept · Illustrative background processing"
+  }
+}

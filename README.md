@@ -1,18 +1,113 @@
-# Portfolio of Laxminarayan Reddy
+# Laxminarayan Reddy — Portfolio
 
-<!-- <img src ="https://github.com/CodeVinayak/CodeVinayak/blob/5920a79f4c5977332a67caf91125241cf0fc46b5/www.vinayaksingh.in.png" /> -->
+A responsive portfolio built with Next.js, TypeScript, and Tailwind CSS. Includes a dimensional animated hero, interactive skill areas, expandable project details, experience, education, and contact options. The portfolio is a single page exported as static files for GitHub Pages.
 
-This project was created with CRA (Create React App)
+## Run locally
 
-This is my portfolio website to introduce myself, here I put my skills, projects, and contact details.
+Use Node.js 24 (`nvm use`), then:
 
-## Technologies used
+```sh
+npm install
+npm run dev
+```
 
-- React
-- Typescript
-- Styled Components
+Open http://localhost:3000. No environment variables or legacy peer dependency flags are needed.
 
-## To run this project
+## Edit your content
 
-- yarn install
-- yarn run start
+Your content lives in **`src/config/`**. These are ordinary JSON objects; edit a value, add an item to an array, or remove an item from that array. The order of items controls their display order. Changes appear during local development; rebuild and deploy to update the live site.
+
+| File                        | What it controls                                                          |
+| --------------------------- | ------------------------------------------------------------------------- |
+| `personalDetails.json`      | Name, location, email, social links, résumé, portrait, hero and biography |
+| `educationDetails.json`     | Education and training entries                                            |
+| `experienceDetails.json`    | Roles, employers, dates, highlights and technologies                      |
+| `skillsDetails.json`        | Skill categories, descriptions and technology lists                       |
+| `projectDetails.json`       | Featured projects, archive and inline project details                     |
+| `servicesDetails.json`      | Services and deliverables                                                 |
+| `certificationDetails.json` | Certifications and optional credential links                              |
+| `contactDetails.json`       | Contact copy, email subjects and message templates                        |
+| `siteDetails.json`          | Navigation, section headings, SEO description and footer                  |
+| `presentationDetails.json`  | Text and steps in the hero and conceptual project illustrations           |
+
+Arrays use `items`, except skills which uses `categories`. Keep each item's `id` unique. Dates use `YYYY-MM`; set `endDate` to `null` for a current role. Empty `items` arrays are supported. Keep at least one skill category and one workflow step.
+
+To add experience, copy an object in `experienceDetails.json`, change its `id`, and edit its values:
+
+```json
+{
+  "id": "new-role",
+  "company": "Company name",
+  "role": "Software Engineer",
+  "location": "Remote",
+  "startDate": "2026-12",
+  "endDate": null,
+  "summary": "A short description of your work.",
+  "highlights": ["A specific contribution you made."],
+  "technologies": ["TypeScript", "React"]
+}
+```
+
+### Projects
+
+Copy an existing project object, give it a unique `id` and `slug`, and edit its content. A project with `"slug": "my-project"` gets the in-page identifier `project-my-project`. Project details expand inside the homepage; no separate page or route is created.
+
+- `featured: true` places it in Selected Work; `false` places it in the expandable archive.
+- `visual: "image"` uses `image` and `imageAlt`. Put your image under `public/images/projects/` and use a path such as `/images/projects/my-project.webp`.
+- `visual: "learning"` or `"automation"` uses a labeled concept illustration. Its text lives in `presentationDetails.json`.
+- `links` holds objects with `label` and `url`. Use `[]` when a project has no public links.
+- `overview`, `challenge`, `contributions`, `decisions`, `outcome`, and `note` populate its expandable details. `decisions` can be `[]` and `note` can be an empty string.
+- Remove the entire object to remove a project. Keep slugs unique; they identify project cards and details within the page.
+
+### Images, résumé and contact
+
+Put assets in `public/`, but omit `public` in JSON paths. The résumé is at `public/documents/Laxminarayan-Reddy-Resume.pdf` and the portrait is at `public/images/portrait.webp`. Replace the files or update their paths in `personalDetails.json`.
+
+Contact buttons open an email draft with a subject and optional template; they do not submit a form or require a backend. The email-copy control provides a fallback message if clipboard access is unavailable. `showPhone` controls whether the phone appears on the page. Content bundled into a public website is not private: remove values you do not want distributed, even when a display flag is false.
+
+Initial content comes from the supplied résumé and previous portfolio. Employment dates follow the résumé. Professional project illustrations are conceptual, not product screenshots. Review these details before publishing. No performance metrics or client testimonials have been invented.
+
+## Design and behavior
+
+- Global colors, typography and responsive rules: `src/app/globals.css`.
+- Homepage sections: `src/app/page.tsx`.
+- Interactive components: `src/components/`.
+- Typed content imports: `src/lib/content.ts`.
+- Expandable project details: `src/components/ProjectDetails.tsx`.
+- Local Inter and Space Grotesk font files: `public/fonts/` (licenses included).
+
+The hero assembles on entry and responds to a mouse pointer. Project cards flow down the page, with details that expand in place on desktop and mobile. The project archive is also expandable. Skill categories and the workflow demo work with keyboard and touch. Theme and motion choices are stored locally. OS reduced-motion settings disable decorative animation, pointer tilt and smooth scrolling; the header also has a pause control. Main content remains available without JavaScript.
+
+## Validate and build
+
+```sh
+npm run validate:content
+npm run typecheck
+npm run build
+```
+
+Content validation runs automatically before a build. It checks project identifiers, external URLs, duplicate IDs, dates and referenced local files. Type checking checks content structure against the components. The build generates the single homepage, sitemap, robots file and 404 fallback in **`out/`**. The sitemap contains only the homepage.
+
+To inspect the actual static export:
+
+```sh
+python3 -m http.server 4173 --bind 127.0.0.1 --directory out
+```
+
+Open http://localhost:4173. Use `npm run dev` for development; `next start` is not supported for static export.
+
+## GitHub Pages
+
+1. In the repository's **Settings → Pages → Build and deployment**, select **GitHub Actions**.
+2. Commit and push your changes, including `package-lock.json`, to `main`.
+3. The **Deploy portfolio to GitHub Pages** workflow installs with `npm ci`, builds, and publishes `out/`. It can also be run manually from Actions.
+
+Pull requests to `main` build without deploying. Deployment uses the provided GitHub token. No personal access token is required. This configuration targets the user-site repository `imlnr.github.io`, so no repository-name base path is needed. If the `github-pages` environment restricts branches, allow `main`.
+
+GitHub Pages serves static files. Request-time rendering, Server Actions and backend form handlers require separate hosting. All project content is rendered from JSON into the homepage at build time. Images use `unoptimized: true` because Pages cannot run Next.js image optimization. Fonts are local, so builds do not need to download them.
+
+## Browser development warnings
+
+The appearance initializer uses `next/script` with `beforeInteractive` so saved preferences load before hydration. The root HTML declares `data-scroll-behavior="smooth"`, matching the CSS. Navigation uses in-page anchors.
+
+If React reports extra attributes such as `bis_skin_checked`, `bis_register`, or `__processed_…`, a browser extension is changing the HTML before React loads. An `M_ID` exception whose stack starts with `chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/` also originates in that extension, not the portfolio. To resolve that environment issue, remove the extension's access to localhost or test in a clean browser profile without it, then reload. No portfolio setting can fix code running inside an extension. The app deliberately does not suppress these errors or remove extension attributes.

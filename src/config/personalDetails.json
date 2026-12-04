@@ -1,0 +1,39 @@
+{
+  "name": "M Laxminarayan Reddy",
+  "displayName": "Laxminarayan Reddy",
+  "brand": "imlnr",
+  "role": "Full Stack Software Engineer",
+  "location": "Brahmapur, Odisha, India",
+  "locationShort": "Odisha, India",
+  "website": "https://imlnr.github.io",
+  "email": "laxminarayanr2002@gmail.com",
+  "resume": "/documents/Laxminarayan-Reddy-Resume.pdf",
+  "portrait": "/images/portrait.webp",
+  "hero": {
+    "eyebrow": "Full-stack engineer · Based in India",
+    "headline": ["From interface", "to infrastructure."],
+    "description": "Hi, I’m Laxminarayan. I build web applications, AI-powered features, and automation workflows—connecting thoughtful interfaces with the systems behind them.",
+    "primaryAction": "Explore my work",
+    "secondaryAction": "Let’s talk",
+    "technologies": ["React", "TypeScript", "Node.js", "AI integration"]
+  },
+  "about": {
+    "heading": "Curiosity at every layer.",
+    "paragraphs": [
+      "I’m a full-stack software engineer based in Odisha, India. My work moves between building interfaces, designing APIs, and connecting the services that make a product work.",
+      "I’ve worked on learning platforms, visual workflow tools, payments, and social campaign automation. I enjoy the details: a clear user flow, a well-structured API, and a background task that runs reliably."
+    ]
+  },
+  "socials": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/imlnr",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/imlnr",
+      "icon": "linkedin"
+    }
+  ]
+}

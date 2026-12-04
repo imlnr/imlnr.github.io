@@ -1,0 +1,249 @@
+{
+  "items": [
+    {
+      "id": "coachmaster",
+      "slug": "coachmaster",
+      "title": "Coachmaster",
+      "category": "AI-powered learning",
+      "kind": "Professional work",
+      "featured": true,
+      "visual": "learning",
+      "image": null,
+      "imageAlt": null,
+      "description": "Learning experiences with AI assistance and access tailored to each user’s role.",
+      "role": "Full-stack development",
+      "technologies": ["React", "Node.js", "MongoDB", "OpenAI", "AWS S3"],
+      "links": [],
+      "overview": "Contributed full-stack features to a learning platform, spanning course management, onboarding, AI chat, and role-specific dashboards.",
+      "challenge": "Bring learning, AI assistance, and secure role-specific access together in the same application.",
+      "contributions": [
+        "Developed course management, onboarding, and role-specific dashboards.",
+        "Integrated OpenAI APIs into application workflows for AI-powered assistance.",
+        "Implemented JWT authentication, OAuth login, email verification, password recovery, and role-based permissions.",
+        "Integrated AWS S3 signed URLs, Stripe payments, SMTP notifications, reCAPTCHA, and video-streaming services."
+      ],
+      "decisions": [
+        {
+          "title": "Access follows the role",
+          "description": "Role-based authorization supports different experiences for Employee, User, HR, and Admin roles."
+        },
+        {
+          "title": "Integrations serve the workflow",
+          "description": "AI assistance, payments, and secure files connect to the learning experience rather than standing apart from it."
+        }
+      ],
+      "outcome": "Delivered connected learning features across the frontend and backend, including AI assistance, authentication, and third-party integrations.",
+      "note": "This summary describes my contributions. The capability illustration is conceptual; it is not a screenshot of the application."
+    },
+    {
+      "id": "social-automation",
+      "slug": "social-campaign-automation",
+      "title": "Social Campaign Automation",
+      "category": "Background systems",
+      "kind": "Professional work",
+      "featured": true,
+      "visual": "automation",
+      "image": null,
+      "imageAlt": null,
+      "description": "Scheduled campaigns and multi-step workflows, coordinated behind the scenes.",
+      "role": "Backend development",
+      "technologies": ["Node.js", "Express", "BullMQ", "REST APIs"],
+      "links": [],
+      "overview": "Developed backend services and asynchronous workflows for social campaign automation, including scheduled publishing and third-party integrations.",
+      "challenge": "Coordinate multi-step tasks and scheduled campaigns independently of synchronous API requests.",
+      "contributions": [
+        "Developed LinkedIn and Twitter/X automation workflows through platform APIs.",
+        "Implemented BullMQ queues, workers, and scheduled jobs for campaign execution.",
+        "Built backend services to coordinate asynchronous workflows and integrations."
+      ],
+      "decisions": [
+        {
+          "title": "Separate requests from background work",
+          "description": "Queue-based processing lets longer-running tasks execute independently of the API request lifecycle."
+        },
+        {
+          "title": "Make scheduled work explicit",
+          "description": "Dedicated jobs and workers organize the steps involved in campaign execution."
+        }
+      ],
+      "outcome": "Implemented background-processing workflows that separate scheduled campaign tasks from synchronous API operations.",
+      "note": "The interactive diagram is an illustrative explanation of queue-based processing, not live activity or an exact production architecture."
+    },
+    {
+      "id": "skydrive",
+      "slug": "skydrive",
+      "title": "SkyDrive",
+      "category": "Cloud file management",
+      "kind": "Personal project",
+      "featured": true,
+      "visual": "image",
+      "image": "/images/projects/skydrive.webp",
+      "imageAlt": "SkyDrive file management interface",
+      "description": "A place to upload, organize, and manage files and folders.",
+      "role": "Full-stack development",
+      "technologies": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Redux",
+        "Tailwind CSS"
+      ],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/imlnr/mysky-drive"
+        },
+        {
+          "label": "Watch demo",
+          "url": "https://youtu.be/NOm-3MynPLE"
+        }
+      ],
+      "overview": "A full-stack cloud file management project inspired by the organization and navigation of Google Drive.",
+      "challenge": "Bring file and folder management into a clear, connected web experience.",
+      "contributions": [
+        "Built a React interface for browsing and organizing files and folders.",
+        "Connected the frontend to Node.js and Express backend services.",
+        "Used MongoDB and Redux as part of the application stack."
+      ],
+      "decisions": [
+        {
+          "title": "Familiar organization",
+          "description": "Files and folders provide a familiar structure for navigating stored content."
+        },
+        {
+          "title": "A connected application",
+          "description": "The project combines interface development with backend services and data management."
+        }
+      ],
+      "outcome": "A working file-management project with a public source repository and a recorded demonstration.",
+      "note": ""
+    },
+    {
+      "id": "ecommerce",
+      "slug": "ecommerce",
+      "title": "Ecommerce App",
+      "category": "Online shopping",
+      "kind": "Personal project",
+      "featured": false,
+      "visual": "image",
+      "image": "/images/projects/ecommerce.webp",
+      "imageAlt": "Ecommerce App interface",
+      "description": "Product browsing and shopping cart experiences.",
+      "role": "Web development",
+      "technologies": ["React", "Node.js", "Express", "Redux"],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/imlnr/ecommerce"
+        },
+        {
+          "label": "Live site",
+          "url": "https://amijaan.vercel.app/"
+        }
+      ],
+      "overview": "Product browsing and shopping cart experiences.",
+      "challenge": "Explore product-focused web development through an end-to-end project.",
+      "contributions": [
+        "Developed the application using React, Node.js, Express, Redux."
+      ],
+      "decisions": [],
+      "outcome": "Explore the source repository and live application for the project implementation.",
+      "note": ""
+    },
+    {
+      "id": "petpals",
+      "slug": "petpals",
+      "title": "PetPals",
+      "category": "Pet adoption",
+      "kind": "Personal project",
+      "featured": false,
+      "visual": "image",
+      "image": "/images/projects/petpals.webp",
+      "imageAlt": "PetPals interface",
+      "description": "Connecting animals with loving homes.",
+      "role": "Web development",
+      "technologies": ["React", "Node.js", "MongoDB"],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/imlnr/PetPals"
+        },
+        {
+          "label": "Live site",
+          "url": "https://pet-pals-care.vercel.app/"
+        }
+      ],
+      "overview": "Connecting animals with loving homes.",
+      "challenge": "Explore product-focused web development through an end-to-end project.",
+      "contributions": [
+        "Developed the application using React, Node.js, MongoDB."
+      ],
+      "decisions": [],
+      "outcome": "Explore the source repository and live application for the project implementation.",
+      "note": ""
+    },
+    {
+      "id": "edusprint",
+      "slug": "edusprint",
+      "title": "EduSprint",
+      "category": "Online learning",
+      "kind": "Personal project",
+      "featured": false,
+      "visual": "image",
+      "image": "/images/projects/edusprint.webp",
+      "imageAlt": "EduSprint interface",
+      "description": "A course discovery and learning platform.",
+      "role": "Web development",
+      "technologies": ["React", "Redux", "CSS"],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/imlnr/software-kalaakar-5678"
+        },
+        {
+          "label": "Live site",
+          "url": "https://edusprint.vercel.app/"
+        }
+      ],
+      "overview": "A course discovery and learning platform.",
+      "challenge": "Explore product-focused web development through an end-to-end project.",
+      "contributions": ["Developed the application using React, Redux, CSS."],
+      "decisions": [],
+      "outcome": "Explore the source repository and live application for the project implementation.",
+      "note": ""
+    },
+    {
+      "id": "pokedex",
+      "slug": "pokedex",
+      "title": "PokéDex",
+      "category": "Interactive discovery",
+      "kind": "Personal project",
+      "featured": false,
+      "visual": "image",
+      "image": "/images/projects/pokedex.webp",
+      "imageAlt": "PokéDex interface",
+      "description": "Browse and explore Pokémon information.",
+      "role": "Web development",
+      "technologies": ["React", "Node.js", "Redux"],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/imlnr/pokedex"
+        },
+        {
+          "label": "Live site",
+          "url": "https://gallgher-and-mohan.vercel.app/"
+        }
+      ],
+      "overview": "Browse and explore Pokémon information.",
+      "challenge": "Explore product-focused web development through an end-to-end project.",
+      "contributions": [
+        "Developed the application using React, Node.js, Redux."
+      ],
+      "decisions": [],
+      "outcome": "Explore the source repository and live application for the project implementation.",
+      "note": ""
+    }
+  ]
+}

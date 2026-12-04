@@ -1,0 +1,70 @@
+{
+  "categories": [
+    {
+      "id": "frontend",
+      "label": "Frontend",
+      "icon": "layers",
+      "headline": "Interfaces that feel considered.",
+      "description": "Responsive applications, reusable components, and clear interactions that make complex workflows approachable.",
+      "technologies": [
+        "React.js",
+        "Next.js",
+        "TypeScript",
+        "JavaScript",
+        "Redux",
+        "ReactFlow",
+        "Tailwind CSS",
+        "Shadcn UI",
+        "HTML5",
+        "CSS3"
+      ],
+      "example": "Visual workflow tools and role-specific dashboards.",
+      "sceneTitle": "Interface",
+      "sceneSubtitle": "React / Next.js"
+    },
+    {
+      "id": "backend",
+      "label": "Backend",
+      "icon": "code",
+      "headline": "A solid foundation underneath.",
+      "description": "REST APIs, authentication, permissions, and database-backed services that connect the entire product.",
+      "technologies": [
+        "Node.js",
+        "Express.js",
+        "FastAPI",
+        "PostgreSQL",
+        "MongoDB",
+        "MySQL",
+        "SQL Server",
+        "JWT",
+        "OAuth 2.0",
+        "RBAC"
+      ],
+      "example": "Authentication, secure file access, and payment integrations.",
+      "sceneTitle": "API",
+      "sceneSubtitle": "Node.js / Express"
+    },
+    {
+      "id": "automation",
+      "label": "Automation & AI",
+      "icon": "workflow",
+      "headline": "Make the moving parts work together.",
+      "description": "Background jobs, scheduled workflows, real-time updates, and AI features integrated into real applications.",
+      "technologies": [
+        "BullMQ",
+        "Server-Sent Events",
+        "OpenAI API",
+        "AWS S3",
+        "Stripe",
+        "Razorpay",
+        "SMTP",
+        "Git",
+        "Python",
+        "Java"
+      ],
+      "example": "Campaign scheduling and AI-assisted learning.",
+      "sceneTitle": "Automation",
+      "sceneSubtitle": "BullMQ / OpenAI"
+    }
+  ]
+}
