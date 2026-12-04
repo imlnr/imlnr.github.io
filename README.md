@@ -76,7 +76,7 @@ Initial content comes from the supplied résumé and previous portfolio. Employm
 - Expandable project details: `src/components/ProjectDetails.tsx`.
 - Local Inter and Space Grotesk font files: `public/fonts/` (licenses included).
 
-The hero assembles on entry and responds to a mouse pointer. Project cards flow down the page, with details that expand in place on desktop and mobile. The project archive is also expandable. Skill categories and the workflow demo work with keyboard and touch. Theme and motion choices are stored locally. OS reduced-motion settings disable decorative animation, pointer tilt and smooth scrolling; the header also has a pause control. Main content remains available without JavaScript.
+The hero assembles on entry and responds to a mouse pointer. Featured project cards stack and gently scale back as you scroll on screens where the cards fit. On mobile, short viewports, or while reading expanded details or using keyboard controls, they return to normal flow so content stays accessible. Project details and the archive expand within the page. Skill categories and the workflow demo work with keyboard and touch. Theme and motion choices are stored locally. OS reduced-motion settings disable decorative animation, pointer tilt and smooth scrolling; the header also has a pause control. Main content remains available without JavaScript.
 
 ## Validate and build
 
