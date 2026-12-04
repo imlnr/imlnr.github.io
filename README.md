@@ -29,6 +29,7 @@ Your content lives in **`src/config/`**. These are ordinary JSON objects; edit a
 | `contactDetails.json`       | Contact copy, email subjects and message templates                        |
 | `siteDetails.json`          | Navigation, section headings, SEO description and footer                  |
 | `presentationDetails.json`  | Text and steps in the hero and conceptual project illustrations           |
+| `processDetails.json`       | How I work: accordion steps, descriptions, diagrams and deliverables      |
 
 Arrays use `items`, except skills which uses `categories`. Keep each item's `id` unique. Dates use `YYYY-MM`; set `endDate` to `null` for a current role. Empty `items` arrays are supported. Keep at least one skill category and one workflow step.
 
@@ -55,6 +56,7 @@ Copy an existing project object, give it a unique `id` and `slug`, and edit its 
 - `featured: true` places it in Selected Work; `false` places it in the expandable archive.
 - `visual: "image"` uses `image` and `imageAlt`. Put your image under `public/images/projects/` and use a path such as `/images/projects/my-project.webp`.
 - `visual: "learning"` or `"automation"` uses a labeled concept illustration. Its text lives in `presentationDetails.json`.
+- Image projects can include a `preview` object with `detailTitle`, `detailDescription`, `detailAlt`, and `detailPosition` (`"folders"` or `"center"`) to show an enlarged detail beside the original screenshot. This uses the same source image. Remove `preview` for a single overview image.
 - `links` holds objects with `label` and `url`. Use `[]` when a project has no public links.
 - `overview`, `challenge`, `contributions`, `decisions`, `outcome`, and `note` populate its expandable details. `decisions` can be `[]` and `note` can be an empty string.
 - Remove the entire object to remove a project. Keep slugs unique; they identify project cards and details within the page.
@@ -70,6 +72,7 @@ Initial content comes from the supplied résumé and previous portfolio. Employm
 ## Design and behavior
 
 - Global colors, typography and responsive rules: `src/app/globals.css`.
+- Project compositions, staggered entrances, process panels and contact cards: `src/app/showcase.css`.
 - Homepage sections: `src/app/page.tsx`.
 - Interactive components: `src/components/`.
 - Typed content imports: `src/lib/content.ts`.
@@ -77,6 +80,8 @@ Initial content comes from the supplied résumé and previous portfolio. Employm
 - Local Inter and Space Grotesk font files: `public/fonts/` (licenses included).
 
 The hero assembles on entry and responds to a mouse pointer. Featured project cards stack and gently scale back as you scroll on screens where the cards fit. On mobile, short viewports, or while reading expanded details or using keyboard controls, they return to normal flow so content stays accessible. Project details and the archive expand within the page. Skill categories and the workflow demo work with keyboard and touch. Theme and motion choices are stored locally. OS reduced-motion settings disable decorative animation, pointer tilt and smooth scrolling; the header also has a pause control. Main content remains available without JavaScript.
+
+Project previews use the original SkyDrive screenshot and explicitly labelled concept illustrations for professional work. The workflow example runs locally and never submits a real task. The process section uses native disclosures, expands horizontally on desktop and vertically on mobile, and supports keyboard controls without JavaScript. Add or remove steps in `processDetails.json`; an empty `items` array hides the section. Contact cards still open email drafts; edit their headings and descriptions in `contactDetails.json`.
 
 ## Validate and build
 

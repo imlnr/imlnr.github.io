@@ -8,6 +8,7 @@ import contactDetails from "@/config/contactDetails.json";
 import siteDetails from "@/config/siteDetails.json";
 import projectDetails from "@/config/projectDetails.json";
 import presentationDetails from "@/config/presentationDetails.json";
+import processDetails from "@/config/processDetails.json";
 
 type Social = { label: string; url: string; icon: string };
 type Education = {
@@ -63,6 +64,12 @@ export type Project = {
   visual: string;
   image: string | null;
   imageAlt: string | null;
+  preview?: {
+    detailTitle: string;
+    detailDescription: string;
+    detailAlt: string;
+    detailPosition: string;
+  };
   description: string;
   role: string;
   technologies: string[];
@@ -82,7 +89,14 @@ export const skills: SkillCategory[] = skillsDetails.categories;
 export const services: Service[] = servicesDetails.items;
 export const certifications: Certification[] = certificationDetails.items;
 type Contact = Omit<typeof contactDetails, "options"> & {
-  options: { id: string; label: string; subject: string; body: string }[];
+  options: {
+    id: string;
+    label: string;
+    eyebrow: string;
+    description: string;
+    subject: string;
+    body: string;
+  }[];
 };
 type Site = Omit<typeof siteDetails, "navigation"> & {
   navigation: { label: string; href: string }[];
@@ -94,18 +108,35 @@ type Presentation = {
     title: string;
     caption: string;
     features: { icon: string; label: string; detail: string }[];
+    workspace: typeof presentationDetails.learning.workspace;
   };
   workflow: {
     eyebrow: string;
     title: string;
     caption: string;
+    canvasLabel: string;
+    eventLabel: string;
+    eventName: string;
+    stepLabel: string;
     steps: { label: string; icon: string; description: string }[];
   };
+  imagePreview: typeof presentationDetails.imagePreview;
 };
 export const contact: Contact = contactDetails;
 export const site: Site = siteDetails;
 export const projects: Project[] = projectDetails.items;
 export const presentation: Presentation = presentationDetails;
+export const process: Omit<typeof processDetails, "items"> & {
+  items: {
+    id: string;
+    label: string;
+    icon: string;
+    headline: string;
+    description: string;
+    deliverables: string[];
+    diagram: string[];
+  }[];
+} = processDetails;
 
 export function dateLabel(value: string | null) {
   if (!value) return "Present";

@@ -1,0 +1,75 @@
+{
+  "eyebrow": "How I work",
+  "title": "Thought through. Built together.",
+  "description": "A clear path from the first conversation to a working product.",
+  "items": [
+    {
+      "id": "understand",
+      "label": "Understand",
+      "icon": "spark",
+      "headline": "Start with the right problem.",
+      "description": "Clarify who the product serves, what it needs to do, and what a useful first version looks like.",
+      "deliverables": [
+        "User needs",
+        "Scope & priorities",
+        "A shared direction"
+      ],
+      "diagram": [
+        "People",
+        "Problem",
+        "Possibilities"
+      ]
+    },
+    {
+      "id": "architect",
+      "label": "Architect",
+      "icon": "layers",
+      "headline": "Connect the moving parts.",
+      "description": "Map the interfaces, data, APIs, and background work so each part has a clear responsibility.",
+      "deliverables": [
+        "Application flow",
+        "Data & API design",
+        "Technical choices"
+      ],
+      "diagram": [
+        "Interface",
+        "Services",
+        "Data"
+      ]
+    },
+    {
+      "id": "build",
+      "label": "Build",
+      "icon": "code",
+      "headline": "Make the idea tangible.",
+      "description": "Build in small, reviewable steps, connecting reusable interfaces to the services and integrations they need.",
+      "deliverables": [
+        "Reusable components",
+        "Connected features",
+        "Regular feedback"
+      ],
+      "diagram": [
+        "Build",
+        "Review",
+        "Refine"
+      ]
+    },
+    {
+      "id": "ship",
+      "label": "Test & ship",
+      "icon": "shield",
+      "headline": "Care in the final details.",
+      "description": "Check the complete experience, including small screens and edge cases, then prepare a clear release and handoff.",
+      "deliverables": [
+        "Device & flow checks",
+        "Performance review",
+        "Release & handoff"
+      ],
+      "diagram": [
+        "Verify",
+        "Release",
+        "Improve"
+      ]
+    }
+  ]
+}

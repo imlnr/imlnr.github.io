@@ -12,7 +12,13 @@
       "imageAlt": null,
       "description": "Learning experiences with AI assistance and access tailored to each user’s role.",
       "role": "Full-stack development",
-      "technologies": ["React", "Node.js", "MongoDB", "OpenAI", "AWS S3"],
+      "technologies": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "OpenAI",
+        "AWS S3"
+      ],
       "links": [],
       "overview": "Contributed full-stack features to a learning platform, spanning course management, onboarding, AI chat, and role-specific dashboards.",
       "challenge": "Bring learning, AI assistance, and secure role-specific access together in the same application.",
@@ -47,7 +53,12 @@
       "imageAlt": null,
       "description": "Scheduled campaigns and multi-step workflows, coordinated behind the scenes.",
       "role": "Backend development",
-      "technologies": ["Node.js", "Express", "BullMQ", "REST APIs"],
+      "technologies": [
+        "Node.js",
+        "Express",
+        "BullMQ",
+        "REST APIs"
+      ],
       "links": [],
       "overview": "Developed backend services and asynchronous workflows for social campaign automation, including scheduled publishing and third-party integrations.",
       "challenge": "Coordinate multi-step tasks and scheduled campaigns independently of synchronous API requests.",
@@ -117,7 +128,13 @@
         }
       ],
       "outcome": "A working file-management project with a public source repository and a recorded demonstration.",
-      "note": ""
+      "note": "",
+      "preview": {
+        "detailTitle": "Files, with a place to belong.",
+        "detailDescription": "Folder-based organization with familiar navigation.",
+        "detailAlt": "Enlarged SkyDrive screenshot showing the file folders",
+        "detailPosition": "folders"
+      }
     },
     {
       "id": "ecommerce",
@@ -131,7 +148,12 @@
       "imageAlt": "Ecommerce App interface",
       "description": "Product browsing and shopping cart experiences.",
       "role": "Web development",
-      "technologies": ["React", "Node.js", "Express", "Redux"],
+      "technologies": [
+        "React",
+        "Node.js",
+        "Express",
+        "Redux"
+      ],
       "links": [
         {
           "label": "Source code",
@@ -163,7 +185,11 @@
       "imageAlt": "PetPals interface",
       "description": "Connecting animals with loving homes.",
       "role": "Web development",
-      "technologies": ["React", "Node.js", "MongoDB"],
+      "technologies": [
+        "React",
+        "Node.js",
+        "MongoDB"
+      ],
       "links": [
         {
           "label": "Source code",
@@ -195,7 +221,11 @@
       "imageAlt": "EduSprint interface",
       "description": "A course discovery and learning platform.",
       "role": "Web development",
-      "technologies": ["React", "Redux", "CSS"],
+      "technologies": [
+        "React",
+        "Redux",
+        "CSS"
+      ],
       "links": [
         {
           "label": "Source code",
@@ -208,7 +238,9 @@
       ],
       "overview": "A course discovery and learning platform.",
       "challenge": "Explore product-focused web development through an end-to-end project.",
-      "contributions": ["Developed the application using React, Redux, CSS."],
+      "contributions": [
+        "Developed the application using React, Redux, CSS."
+      ],
       "decisions": [],
       "outcome": "Explore the source repository and live application for the project implementation.",
       "note": ""
@@ -225,7 +257,11 @@
       "imageAlt": "PokéDex interface",
       "description": "Browse and explore Pokémon information.",
       "role": "Web development",
-      "technologies": ["React", "Node.js", "Redux"],
+      "technologies": [
+        "React",
+        "Node.js",
+        "Redux"
+      ],
       "links": [
         {
           "label": "Source code",

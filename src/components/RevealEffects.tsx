@@ -28,8 +28,20 @@ export function RevealEffects() {
         observer.observe(item);
       }
     });
+    const revealFocused = (event: FocusEvent) => {
+      if (!(event.target instanceof Element)) return;
+      let parent = event.target.closest<HTMLElement>("[data-reveal]");
+      while (parent) {
+        parent.classList.remove("reveal-pending");
+        observer.unobserve(parent);
+        parent =
+          parent.parentElement?.closest<HTMLElement>("[data-reveal]") ?? null;
+      }
+    };
+    document.addEventListener("focusin", revealFocused);
     return () => {
       observer.disconnect();
+      document.removeEventListener("focusin", revealFocused);
       items.forEach((item) => item.classList.remove("reveal-pending"));
     };
   }, [motion]);

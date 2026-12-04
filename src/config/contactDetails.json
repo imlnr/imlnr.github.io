@@ -1,5 +1,8 @@
 {
-  "heading": ["Good things start", "with a conversation."],
+  "heading": [
+    "Good things start",
+    "with a conversation."
+  ],
   "description": "Have a role in mind or a product to build? I’d love to hear what you’re working on.",
   "emailLabel": "Email me",
   "copyLabel": "Copy email",
@@ -11,13 +14,19 @@
       "id": "role",
       "label": "Discuss a role",
       "subject": "Let’s discuss a software engineering role",
-      "body": "Hi Laxminarayan,\n\nI’d like to discuss a software engineering opportunity.\n\nCompany:\nRole:\nDetails:\n"
+      "body": "Hi Laxminarayan,\n\nI’d like to discuss a software engineering opportunity.\n\nCompany:\nRole:\nDetails:\n",
+      "eyebrow": "For teams",
+      "description": "Bring a full-stack engineer into your team, from the interface to the services behind it."
     },
     {
       "id": "project",
       "label": "Discuss a project",
       "subject": "Let’s build a project together",
-      "body": "Hi Laxminarayan,\n\nI’d like to discuss a project.\n\nWhat I’m building:\nWhat I need help with:\nTimeline:\n"
+      "body": "Hi Laxminarayan,\n\nI’d like to discuss a project.\n\nWhat I’m building:\nWhat I need help with:\nTimeline:\n",
+      "eyebrow": "For your next idea",
+      "description": "Talk through your application, integration, or automation project and the next steps."
     }
-  ]
+  ],
+  "actionLabel": "Write an email",
+  "eyebrow": "Let’s build something good"
 }

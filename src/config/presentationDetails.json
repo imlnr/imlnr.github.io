@@ -4,9 +4,21 @@
     "hint": "Explore the layers",
     "footer": "One product. Every layer.",
     "interfaceTitle": "Thoughtful interfaces",
-    "interfaceLabels": ["Design", "Build", "Refine"],
-    "apiLines": ["GET /api/possibilities", "auth: verified", "status: 200 OK"],
-    "automationLabels": ["Trigger", "Process", "Deliver"]
+    "interfaceLabels": [
+      "Design",
+      "Build",
+      "Refine"
+    ],
+    "apiLines": [
+      "GET /api/possibilities",
+      "auth: verified",
+      "status: 200 OK"
+    ],
+    "automationLabels": [
+      "Trigger",
+      "Process",
+      "Deliver"
+    ]
   },
   "learning": {
     "eyebrow": "Learning, connected",
@@ -28,7 +40,27 @@
         "detail": "The right tools for each role"
       }
     ],
-    "caption": "Concept illustration · Learning platform capabilities"
+    "caption": "Concept illustration · Learning platform capabilities",
+    "workspace": {
+      "label": "Learning workspace",
+      "course": "Product onboarding",
+      "lesson": "Your next chapter starts here.",
+      "modules": [
+        "Get oriented",
+        "Explore the essentials",
+        "Put it into practice"
+      ],
+      "assistantTitle": "A little help, right on time.",
+      "assistantPrompt": "Help me understand this lesson.",
+      "assistantResponse": "Connect the key ideas, then try them in context.",
+      "accessLabel": "One platform. The right access.",
+      "roles": [
+        "Employee",
+        "User",
+        "HR",
+        "Admin"
+      ]
+    }
   },
   "workflow": {
     "eyebrow": "From request to result",
@@ -55,6 +87,16 @@
         "description": "The background task reaches its result."
       }
     ],
-    "caption": "Interactive concept · Illustrative background processing"
+    "caption": "Interactive concept · Illustrative background processing",
+    "canvasLabel": "Campaign orchestration",
+    "eventLabel": "Example task",
+    "eventName": "campaign.publish",
+    "stepLabel": "Explore each step or run the example."
+  },
+  "imagePreview": {
+    "overviewLabel": "Interface overview",
+    "detailLabel": "A closer look",
+    "openLabel": "Open full screenshot",
+    "caption": "Original project screenshot · Detail enlarged from the same image"
   }
 }

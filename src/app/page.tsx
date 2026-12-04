@@ -16,29 +16,10 @@ import { ProjectStack } from "@/components/ProjectStack";
 import { Expertise } from "@/components/Expertise";
 import { Contact } from "@/components/Contact";
 import { Icon } from "@/components/Icon";
+import { SectionHeading } from "@/components/SectionHeading";
+import { WorkProcess } from "@/components/WorkProcess";
 
 export const metadata = { alternates: { canonical: "/" } };
-
-function SectionHeading({
-  content,
-  number,
-}: {
-  content: { eyebrow: string; title: string; description?: string };
-  number: string;
-}) {
-  return (
-    <div className="section-heading" data-reveal>
-      <div>
-        <span className="eyebrow">
-          <span className="section-number">{number}</span>
-          {content.eyebrow}
-        </span>
-        <h2>{content.title}</h2>
-      </div>
-      {content.description && <p>{content.description}</p>}
-    </div>
-  );
-}
 
 export default function Home() {
   const featured = projects.filter((project) => project.featured);
@@ -107,43 +88,44 @@ export default function Home() {
       >
         <SectionHeading content={site.sections.work} number="01" />
         <ProjectStack>
-          {featured.map((project, index) => (
+          {featured.map((project) => (
             <article
               id={`project-${project.slug}`}
               className={`project-card project-${project.visual}`}
               data-reveal
               key={project.id}
             >
-              <div className="project-info">
-                <div className="project-kicker">
-                  <span className="mono">0{index + 1}</span>
-                  <span>{project.kind}</span>
+              <div className="project-info" data-enter="first">
+                <div className="project-identity">
+                  <span className="eyebrow">{project.category}</span>
+                  <h3>{project.title}</h3>
+                  <span className="project-kind">{project.kind}</span>
                 </div>
-                <span className="eyebrow">{project.category}</span>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <div className="tech-list">
-                  {project.technologies.map((item) => (
-                    <span key={item}>{item}</span>
-                  ))}
-                </div>
-                {project.links.length > 0 && (
-                  <div className="project-actions">
-                    {project.links.map((link) => (
-                      <a
-                        className="text-link"
-                        key={link.url}
-                        href={link.url}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {link.label}
-                      </a>
+                <div className="project-summary">
+                  <p>{project.description}</p>
+                  <div className="tech-list">
+                    {project.technologies.map((item) => (
+                      <span key={item}>{item}</span>
                     ))}
                   </div>
-                )}
+                  {project.links.length > 0 && (
+                    <div className="project-actions">
+                      {project.links.map((link) => (
+                        <a
+                          className="text-link"
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
-              <div className="project-art">
+              <div className="project-art" data-enter="second">
                 <ProjectVisual project={project} />
               </div>
               <ProjectDetails project={project} />
@@ -280,12 +262,19 @@ export default function Home() {
         </div>
       </section>
 
+      <WorkProcess />
+
       <section
         id="about"
         className="section shell about-section"
         aria-labelledby="about-title"
       >
         <div className="about-portrait" data-reveal>
+          <div className="portrait-orbits" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
           <div className="portrait-frame">
             <Image
               src={personal.portrait}
@@ -308,7 +297,7 @@ export default function Home() {
         </div>
         <div className="about-content" data-reveal>
           <span className="eyebrow">
-            <span className="section-number">05</span>
+            <span className="section-number">06</span>
             {site.sections.about.eyebrow}
           </span>
           <h2 id="about-title">{personal.about.heading}</h2>

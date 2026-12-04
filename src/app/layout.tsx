@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { RevealEffects } from "@/components/RevealEffects";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
+import "./showcase.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(personal.website),

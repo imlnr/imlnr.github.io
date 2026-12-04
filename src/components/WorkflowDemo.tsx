@@ -48,52 +48,92 @@ export function WorkflowDemo() {
     }, 900);
   }
   return (
-    <div className="workflow-visual">
-      <div className="visual-heading">
-        <span className="eyebrow">{copy.eyebrow}</span>
-        <h4>{copy.title}</h4>
-      </div>
-      <div
-        className="workflow-track"
-        role="group"
-        aria-label="Background processing steps"
-      >
-        {copy.steps.map((step, index) => (
-          <button
-            key={step.label}
-            className={`${index <= active ? "step-reached" : ""} ${index === active ? "step-active" : ""}`}
-            type="button"
-            aria-pressed={index === active}
-            onClick={() => {
-              stop();
-              setActive(index);
-            }}
-          >
-            <span className="workflow-node">
-              <Icon name={step.icon} size={22} />
+    <figure className="project-preview automation-preview">
+      <div className="automation-composition">
+        <div className="workflow-canvas preview-layer">
+          <div className="preview-toolbar">
+            <span className="preview-brand">
+              <Icon name="workflow" size={17} />
+              {copy.canvasLabel}
             </span>
-            <span>{step.label}</span>
+            <span className="preview-label">{copy.eyebrow}</span>
+          </div>
+          <div className="workflow-canvas-body">
+            <h4>{copy.title}</h4>
+            <div
+              className="workflow-track"
+              role="group"
+              aria-label="Background processing steps"
+            >
+              <div className="workflow-wire" aria-hidden="true">
+                <span
+                  style={{
+                    width: `${copy.steps.length > 1 ? (active / (copy.steps.length - 1)) * 100 : 100}%`,
+                  }}
+                />
+              </div>
+              {copy.steps.map((step, index) => (
+                <button
+                  key={step.label}
+                  className={`${index <= active ? "step-reached" : ""} ${index === active ? "step-active" : ""}`}
+                  type="button"
+                  aria-pressed={index === active}
+                  onClick={() => {
+                    stop();
+                    setActive(index);
+                  }}
+                >
+                  <span className="workflow-node">
+                    <Icon name={step.icon} size={22} />
+                  </span>
+                  <span>{step.label}</span>
+                </button>
+              ))}
+            </div>
+            <p className="workflow-hint">{copy.stepLabel}</p>
+          </div>
+        </div>
+        <div className="workflow-inspector preview-layer">
+          <span className="preview-label">{copy.eventLabel}</span>
+          <code>{copy.eventName}</code>
+          <div className="workflow-state">
+            <span className={running ? "task-pulse" : ""} aria-hidden="true" />
+            <span>{copy.steps[active]?.label}</span>
+            <span className="mono">
+              {active + 1} / {copy.steps.length}
+            </span>
+          </div>
+          <p
+            className="workflow-description"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {copy.steps[active]?.description}
+          </p>
+          <div className="task-progress" aria-hidden="true">
+            <span
+              style={{ width: `${((active + 1) / copy.steps.length) * 100}%` }}
+            />
+          </div>
+          <button
+            className="button button-small run-flow"
+            type="button"
+            disabled={running}
+            onClick={run}
+          >
+            <Icon name={running ? "workflow" : "play"} size={14} />
+            {running
+              ? "Running example…"
+              : motion
+                ? "Run the flow"
+                : "Next step"}
           </button>
-        ))}
+        </div>
       </div>
-      <div className="workflow-console">
-        <span className="mono">
-          0{active + 1} / 0{copy.steps.length}
-        </span>
-        <p aria-live="polite" aria-atomic="true">
-          {copy.steps[active]?.description}
-        </p>
-      </div>
-      <button
-        className="button button-small run-flow"
-        type="button"
-        disabled={running}
-        onClick={run}
-      >
-        <Icon name={running ? "workflow" : "play"} size={14} />
-        {running ? "Running example…" : motion ? "Run the flow" : "Next step"}
-      </button>
-      <p className="visual-caption">{copy.caption}</p>
-    </div>
+      <figcaption className="preview-caption">
+        <Icon name="workflow" size={13} />
+        {copy.caption}
+      </figcaption>
+    </figure>
   );
 }

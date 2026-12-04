@@ -71,6 +71,7 @@ const arrays = {
   "skillsDetails.json": "categories",
   "servicesDetails.json": "items",
   "certificationDetails.json": "items",
+  "processDetails.json": "items",
 };
 for (const [file, key] of Object.entries(arrays)) {
   if (!Array.isArray(configs[file]?.[key]))
@@ -81,6 +82,23 @@ if (!configs["skillsDetails.json"]?.categories?.length)
 if (!configs["presentationDetails.json"]?.workflow?.steps?.length)
   fail("presentationDetails.json", "include at least one workflow step");
 const slugs = new Set();
+for (const step of configs["processDetails.json"]?.items ?? []) {
+  for (const key of ["id", "label", "icon", "headline", "description"])
+    if (typeof step[key] !== "string" || !step[key].trim())
+      fail(
+        `processDetails.json (${step.id ?? "missing id"})`,
+        `${key} must be a nonempty string`,
+      );
+  for (const key of ["deliverables", "diagram"])
+    if (
+      !Array.isArray(step[key]) ||
+      step[key].some((item) => typeof item !== "string" || !item.trim())
+    )
+      fail(
+        `processDetails.json (${step.id})`,
+        `${key} must be an array of nonempty strings`,
+      );
+}
 for (const project of configs["projectDetails.json"]?.items ?? []) {
   const at = `projectDetails.json (${project.id ?? "missing id"})`;
   for (const key of [
@@ -112,6 +130,16 @@ for (const project of configs["projectDetails.json"]?.items ?? []) {
     fail(at, "imageAlt is required for an image");
   if (project.visual === "image" && !project.image)
     fail(at, "image visual requires an image path");
+  if (project.preview) {
+    for (const key of ["detailTitle", "detailDescription", "detailAlt"])
+      if (
+        typeof project.preview[key] !== "string" ||
+        !project.preview[key].trim()
+      )
+        fail(at, `preview.${key} must be a nonempty string`);
+    if (!["folders", "center"].includes(project.preview.detailPosition))
+      fail(at, "preview.detailPosition must be folders or center");
+  }
 }
 const personal = configs["personalDetails.json"];
 if (!personal?.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(personal.email))
