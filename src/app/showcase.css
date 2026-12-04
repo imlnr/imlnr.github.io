@@ -74,7 +74,7 @@
   a[href*="leetcode.com"] {
   --accent: var(--amber);
 }
-:is(.hero-socials, .contact-socials, .footer-link-column) a[download] {
+:is(.hero-socials, .contact-socials, .footer-link-column) a[data-resume-link] {
   --accent: var(--cyan);
 }
 :is(.hero-socials, .contact-socials, .footer-link-column) a svg,

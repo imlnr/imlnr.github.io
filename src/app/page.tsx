@@ -18,6 +18,7 @@ import { Contact } from "@/components/Contact";
 import { Icon } from "@/components/Icon";
 import { SectionHeading } from "@/components/SectionHeading";
 import { WorkProcess } from "@/components/WorkProcess";
+import { ResumeLink } from "@/components/ResumeLink";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -61,10 +62,10 @@ export default function Home() {
                 {social.label}
               </a>
             ))}
-            <a href={personal.resume} download={personal.resumeDownloadName}>
+            <ResumeLink>
               <Icon name="download" size={17} />
               {personal.resumeLabel}
-            </a>
+            </ResumeLink>
           </div>
         </div>
         <HeroScene />

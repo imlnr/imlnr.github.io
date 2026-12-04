@@ -9,7 +9,8 @@
   "email": "laxminarayanr2002@gmail.com",
   "resume": "/documents/Laxminarayan-Reddy-Resume.pdf",
   "resumeDownloadName": "Laxminarayan-Reddy-Resume.pdf",
-  "resumeLabel": "Download résumé",
+  "resumeLabel": "Resume",
+  "resumeActionDescription": "Open résumé in a new tab and download a PDF copy",
   "portrait": "/images/portrait.webp",
   "hero": {
     "eyebrow": "Full-stack engineer · Based in India",

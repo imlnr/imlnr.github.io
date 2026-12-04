@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { personal, site } from "@/lib/content";
 import { Icon } from "./Icon";
 import { usePreferences } from "./Preferences";
+import { ResumeLink } from "./ResumeLink";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -64,14 +65,9 @@ export function SiteHeader() {
           >
             <Icon name={light ? "moon" : "sun"} size={18} />
           </button>
-          <a
-            className="button button-small header-resume"
-            href={personal.resume}
-            download={personal.resumeDownloadName}
-            aria-label={personal.resumeLabel}
-          >
-            Résumé <Icon name="download" size={15} />
-          </a>
+          <ResumeLink className="button button-small header-resume">
+            {personal.resumeLabel} <Icon name="download" size={15} />
+          </ResumeLink>
           <button
             ref={menuButton}
             className="icon-button menu-toggle"
@@ -99,13 +95,9 @@ export function SiteHeader() {
         <a href="/#contact" onClick={() => setOpen(false)}>
           Contact
         </a>
-        <a
-          href={personal.resume}
-          download={personal.resumeDownloadName}
-          onClick={() => setOpen(false)}
-        >
+        <ResumeLink onActivate={() => setOpen(false)}>
           {personal.resumeLabel}
-        </a>
+        </ResumeLink>
       </nav>
     </header>
   );

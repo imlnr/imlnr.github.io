@@ -2,6 +2,7 @@ import { emailLink, footer, personal, process, site } from "@/lib/content";
 import { Icon } from "./Icon";
 import { FooterScene } from "./FooterScene";
 import { ContactChannels } from "./ContactChannels";
+import { ResumeLink } from "./ResumeLink";
 
 export function Footer() {
   return (
@@ -58,10 +59,10 @@ export function Footer() {
                   {social.label}
                 </a>
               ))}
-              <a href={personal.resume} download={personal.resumeDownloadName}>
+              <ResumeLink>
                 <Icon name="download" size={17} />
                 {footer.resumeLabel}
-              </a>
+              </ResumeLink>
             </nav>
           </div>
           <div className="footer-bottom">
