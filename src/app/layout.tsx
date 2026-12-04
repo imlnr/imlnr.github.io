@@ -5,6 +5,7 @@ import { Preferences } from "@/components/Preferences";
 import { SiteHeader } from "@/components/SiteHeader";
 import { RevealEffects } from "@/components/RevealEffects";
 import { Footer } from "@/components/Footer";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import "./globals.css";
 import "./showcase.css";
 import "./landscape.css";
@@ -50,6 +51,7 @@ export default function RootLayout({
           <SiteHeader />
           {children}
           <Footer />
+          <ScrollToTop />
           <RevealEffects />
         </Preferences>
       </body>

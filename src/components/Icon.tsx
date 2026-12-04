@@ -108,6 +108,7 @@ export function Icon({
       </>
     ),
     plus: <path d="M12 5v14M5 12h14" />,
+    "arrow-up": <path d="M12 20V4m-6 6 6-6 6 6" />,
     expand: <path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6" />,
     external: (
       <>

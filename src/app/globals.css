@@ -314,6 +314,95 @@ ul {
   top: 12px;
 }
 
+/* A compact return-to-top control, clear of phone safe areas. */
+.scroll-to-top {
+  position: fixed;
+  z-index: 45;
+  right: max(24px, calc(env(safe-area-inset-right, 0px) + 12px));
+  bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid color-mix(in srgb, var(--blue) 60%, var(--surface));
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--button-fill), #087482);
+  color: #fff;
+  box-shadow:
+    0 6px 22px #102a3b33,
+    inset 0 1px 0 #ffffff26;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.92);
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0.25s,
+    box-shadow 0.25s;
+}
+.scroll-to-top[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+.scroll-to-top:focus-visible {
+  border-radius: 50%;
+}
+.scroll-to-top-label {
+  position: absolute;
+  right: calc(100% + 12px);
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+.scroll-to-top:focus-visible .scroll-to-top-label {
+  opacity: 1;
+  visibility: visible;
+}
+@media (hover: hover) {
+  .scroll-to-top:hover .scroll-to-top-label {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .scroll-to-top:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 10px 26px #2563eb40,
+      inset 0 1px 0 #ffffff26;
+  }
+  html:not([data-motion="off"]) .scroll-to-top:hover > svg {
+    animation: scroll-top-nudge 0.5s ease;
+  }
+}
+@keyframes scroll-top-nudge {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@media (max-width: 650px) {
+  .scroll-to-top {
+    width: 48px;
+    height: 48px;
+    right: max(16px, calc(env(safe-area-inset-right, 0px) + 12px));
+    bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  }
+}
+
 /* Navigation */
 .site-header {
   position: sticky;
