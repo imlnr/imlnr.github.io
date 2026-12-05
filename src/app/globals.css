@@ -1469,7 +1469,7 @@ ul {
 }
 .tab-index {
   font-size: 10px;
-  opacity: 0.6;
+  color: var(--muted);
 }
 .expertise-tabs button[aria-pressed="true"] {
   color: var(--text);

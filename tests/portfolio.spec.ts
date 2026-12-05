@@ -2,6 +2,8 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import projectDetails from "../src/config/projectDetails.json";
 import personal from "../src/config/personalDetails.json";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
 
 for (const width of [320, 390, 768, 1024, 1440]) {
   test(`content reflows at ${width}px`, async ({ page }) => {
@@ -92,7 +94,17 @@ test("shared case-study links expand featured and archived content", async ({
 
 test("Resume keeps its label and opens a tab plus downloads on Enter", async ({
   page,
+  context,
 }) => {
+  // Headless PDF viewers do not share a reliable document lifecycle across
+  // engines. Use HTML at the same URL to test the app's new-tab navigation.
+  // The separate, unmocked test below verifies the downloaded PDF bytes.
+  await context.route(`**${personal.resume}`, (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: '<!doctype html><html lang="en"><head><title>Resume preview target</title></head><body><h1>Resume preview target</h1></body></html>',
+    }),
+  );
   await page.goto("/");
   const link = page.locator(".hero-socials [data-resume-link]");
   await expect(link).toHaveAccessibleName("Resume");
@@ -106,9 +118,28 @@ test("Resume keeps its label and opens a tab plus downloads on Enter", async ({
     page.keyboard.press("Enter"),
   ]);
   expect(download.suggestedFilename()).toBe(personal.resumeDownloadName);
-  await popup.waitForLoadState("domcontentloaded");
-  expect(popup.url()).toContain(personal.resume);
+  await expect(popup).toHaveURL(new URL(personal.resume, page.url()).href);
+  await expect(
+    popup.getByRole("heading", { name: "Resume preview target" }),
+  ).toBeVisible();
   await popup.close();
+});
+
+test("Resume downloads the actual PDF file", async ({ page }) => {
+  await page.goto("/");
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.locator(".hero-socials [data-resume-link]").click(),
+  ]);
+  expect(download.suggestedFilename()).toBe(personal.resumeDownloadName);
+  expect(await download.failure()).toBeNull();
+  const downloadPath = await download.path();
+  expect(downloadPath).not.toBeNull();
+  const bytes = await readFile(downloadPath!);
+  expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
+  expect(bytes).toEqual(
+    await readFile(resolve("public", personal.resume.slice(1))),
+  );
 });
 
 test("section navigation, scenario controls and theme persistence work", async ({
