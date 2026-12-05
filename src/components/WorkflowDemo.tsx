@@ -7,6 +7,11 @@ import { usePreferences } from "./Preferences";
 
 export function WorkflowDemo() {
   const copy = presentation.workflow;
+  const [scenarioId, setScenarioId] = useState(copy.scenarios[0].id);
+  const steps = (
+    copy.scenarios.find((scenario) => scenario.id === scenarioId) ??
+    copy.scenarios[0]
+  ).steps;
   const [active, setActive] = useState(0);
   const [running, setRunning] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -32,7 +37,7 @@ export function WorkflowDemo() {
   function run() {
     stop();
     if (!motion) {
-      setActive((active + 1) % copy.steps.length);
+      setActive((active + 1) % steps.length);
       return;
     }
     setActive(0);
@@ -40,7 +45,7 @@ export function WorkflowDemo() {
     let step = 0;
     timer.current = setInterval(() => {
       step += 1;
-      if (step >= copy.steps.length) {
+      if (step >= steps.length) {
         stop();
         return;
       }
@@ -60,6 +65,23 @@ export function WorkflowDemo() {
           </div>
           <div className="workflow-canvas-body">
             <h4>{copy.title}</h4>
+            <label className="workflow-scenario">
+              Scenario
+              <select
+                value={scenarioId}
+                onChange={(event) => {
+                  stop();
+                  setActive(0);
+                  setScenarioId(event.target.value);
+                }}
+              >
+                {copy.scenarios.map((scenario) => (
+                  <option key={scenario.id} value={scenario.id}>
+                    {scenario.label}
+                  </option>
+                ))}
+              </select>
+            </label>
             <div
               className="workflow-track"
               role="group"
@@ -68,11 +90,11 @@ export function WorkflowDemo() {
               <div className="workflow-wire" aria-hidden="true">
                 <span
                   style={{
-                    width: `${copy.steps.length > 1 ? (active / (copy.steps.length - 1)) * 100 : 100}%`,
+                    width: `${steps.length > 1 ? (active / (steps.length - 1)) * 100 : 100}%`,
                   }}
                 />
               </div>
-              {copy.steps.map((step, index) => (
+              {steps.map((step, index) => (
                 <button
                   key={step.label}
                   className={`${index <= active ? "step-reached" : ""} ${index === active ? "step-active" : ""}`}
@@ -98,9 +120,9 @@ export function WorkflowDemo() {
           <code>{copy.eventName}</code>
           <div className="workflow-state">
             <span className={running ? "task-pulse" : ""} aria-hidden="true" />
-            <span>{copy.steps[active]?.label}</span>
+            <span>{steps[active]?.label}</span>
             <span className="mono">
-              {active + 1} / {copy.steps.length}
+              {active + 1} / {steps.length}
             </span>
           </div>
           <p
@@ -108,11 +130,11 @@ export function WorkflowDemo() {
             aria-live="polite"
             aria-atomic="true"
           >
-            {copy.steps[active]?.description}
+            {steps[active]?.description}
           </p>
           <div className="task-progress" aria-hidden="true">
             <span
-              style={{ width: `${((active + 1) / copy.steps.length) * 100}%` }}
+              style={{ width: `${((active + 1) / steps.length) * 100}%` }}
             />
           </div>
           <button

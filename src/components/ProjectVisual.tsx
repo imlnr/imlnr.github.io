@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { StaticImage } from "./StaticImage";
 import { presentation, type Project } from "@/lib/content";
 import { Icon } from "./Icon";
 import { WorkflowDemo } from "./WorkflowDemo";
@@ -105,7 +105,7 @@ export function ProjectVisual({ project }: { project: Project }) {
               <span className="preview-label">{copy.overviewLabel}</span>
             </div>
             <div className="overview-window">
-              <Image
+              <StaticImage
                 src={project.image}
                 alt={project.imageAlt ?? project.title}
                 width={1918}
@@ -119,7 +119,7 @@ export function ProjectVisual({ project }: { project: Project }) {
               <div
                 className={`detail-window detail-${project.preview.detailPosition}`}
               >
-                <Image
+                <StaticImage
                   src={project.image}
                   alt={project.preview.detailAlt}
                   width={1918}

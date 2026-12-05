@@ -1,0 +1,154 @@
+{
+  "/images/portrait.webp": {
+    "width": 1054,
+    "height": 1018,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/images/generated/portrait-79322aa130-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/images/generated/portrait-79322aa130-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/generated/portrait-79322aa130-960.webp"
+      },
+      {
+        "width": 1054,
+        "src": "/images/generated/portrait-79322aa130-1054.webp"
+      }
+    ]
+  },
+  "/images/projects/skydrive.webp": {
+    "width": 1918,
+    "height": 865,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/images/generated/skydrive-56e1963126-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/images/generated/skydrive-56e1963126-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/generated/skydrive-56e1963126-960.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/generated/skydrive-56e1963126-1280.webp"
+      },
+      {
+        "width": 1918,
+        "src": "/images/generated/skydrive-56e1963126-1918.webp"
+      }
+    ]
+  },
+  "/images/projects/ecommerce.webp": {
+    "width": 1917,
+    "height": 1077,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/images/generated/ecommerce-fba030f681-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/images/generated/ecommerce-fba030f681-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/generated/ecommerce-fba030f681-960.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/generated/ecommerce-fba030f681-1280.webp"
+      },
+      {
+        "width": 1917,
+        "src": "/images/generated/ecommerce-fba030f681-1917.webp"
+      }
+    ]
+  },
+  "/images/projects/petpals.webp": {
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/images/generated/petpals-603e71ff03-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/images/generated/petpals-603e71ff03-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/generated/petpals-603e71ff03-960.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/generated/petpals-603e71ff03-1280.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/images/generated/petpals-603e71ff03-1920.webp"
+      }
+    ]
+  },
+  "/images/projects/edusprint.webp": {
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/images/generated/edusprint-376424f2ae-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/images/generated/edusprint-376424f2ae-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/generated/edusprint-376424f2ae-960.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/generated/edusprint-376424f2ae-1280.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/images/generated/edusprint-376424f2ae-1920.webp"
+      }
+    ]
+  },
+  "/images/projects/pokedex.webp": {
+    "width": 2850,
+    "height": 1676,
+    "variants": [
+      {
+        "width": 320,
+        "src": "/images/generated/pokedex-d4f7837519-320.webp"
+      },
+      {
+        "width": 640,
+        "src": "/images/generated/pokedex-d4f7837519-640.webp"
+      },
+      {
+        "width": 960,
+        "src": "/images/generated/pokedex-d4f7837519-960.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/generated/pokedex-d4f7837519-1280.webp"
+      },
+      {
+        "width": 2850,
+        "src": "/images/generated/pokedex-d4f7837519-2850.webp"
+      }
+    ]
+  }
+}

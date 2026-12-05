@@ -14,11 +14,12 @@
         "Scope & priorities",
         "A shared direction"
       ],
-      "diagram": [
-        "People",
-        "Problem",
-        "Possibilities"
-      ]
+      "diagram": ["People", "Problem", "Possibilities"],
+      "example": {
+        "text": "Coachmaster connects course management with dashboards for different roles.",
+        "href": "#details-coachmaster",
+        "label": "See the example"
+      }
     },
     {
       "id": "architect",
@@ -31,11 +32,12 @@
         "Data & API design",
         "Technical choices"
       ],
-      "diagram": [
-        "Interface",
-        "Services",
-        "Data"
-      ]
+      "diagram": ["Interface", "Services", "Data"],
+      "example": {
+        "text": "Campaign automation separates API requests from scheduled background work.",
+        "href": "#details-social-campaign-automation",
+        "label": "See the example"
+      }
     },
     {
       "id": "build",
@@ -48,11 +50,12 @@
         "Connected features",
         "Regular feedback"
       ],
-      "diagram": [
-        "Build",
-        "Review",
-        "Refine"
-      ]
+      "diagram": ["Build", "Review", "Refine"],
+      "example": {
+        "text": "SkyDrive connects a folder-based React interface to Node.js services.",
+        "href": "#details-skydrive",
+        "label": "See the example"
+      }
     },
     {
       "id": "ship",
@@ -65,11 +68,12 @@
         "Performance review",
         "Release & handoff"
       ],
-      "diagram": [
-        "Verify",
-        "Release",
-        "Improve"
-      ]
+      "diagram": ["Verify", "Release", "Improve"],
+      "example": {
+        "text": "This portfolio uses content validation, static builds, and checks for navigation and small-screen behavior.",
+        "href": "#work",
+        "label": "See the example"
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEvent, ReactNode } from "react";
+import { useId, type MouseEvent, type ReactNode } from "react";
 import { personal } from "@/lib/content";
 
 export function ResumeLink({
@@ -12,6 +12,7 @@ export function ResumeLink({
   className?: string;
   onActivate?: () => void;
 }) {
+  const descriptionId = useId();
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     // Keep modifier-clicks under the browser's normal link behavior.
     if (
@@ -39,17 +40,23 @@ export function ResumeLink({
   }
 
   return (
-    <a
-      className={className}
-      href={personal.resume}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={personal.resumeLabel}
-      title={personal.resumeActionDescription}
-      data-resume-link
-      onClick={handleClick}
-    >
-      {children}
-    </a>
+    <>
+      <a
+        className={className}
+        href={personal.resume}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={personal.resumeLabel}
+        aria-describedby={descriptionId}
+        title={personal.resumeActionDescription}
+        data-resume-link
+        onClick={handleClick}
+      >
+        {children}
+      </a>
+      <span id={descriptionId} hidden>
+        {personal.resumeActionDescription}
+      </span>
+    </>
   );
 }

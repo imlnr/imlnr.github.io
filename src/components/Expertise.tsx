@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { skills } from "@/lib/content";
+import { skills, supportingSkills } from "@/lib/content";
 import { Icon } from "./Icon";
 
 export function Expertise() {
@@ -43,6 +43,7 @@ export function Expertise() {
           </span>
           <h3>{active.headline}</h3>
           <p>{active.description}</p>
+          {active.context && <p className="skill-context">{active.context}</p>}
           <div className="tech-list">
             {active.technologies.map((item) => (
               <span key={item}>{item}</span>
@@ -51,6 +52,19 @@ export function Expertise() {
           <div className="expertise-example">
             <span className="mono">IN PRACTICE</span>
             <p>{active.example}</p>
+            {active.evidenceLinks?.map((link) => (
+              <a className="text-link" href={link.href} key={link.href}>
+                {link.label} <Icon name="external" size={14} />
+              </a>
+            ))}
+          </div>
+          <div className="supporting-skills">
+            {supportingSkills.map((group) => (
+              <div key={group.label}>
+                <h4>{group.label}</h4>
+                <p>{group.technologies.join(" · ")}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

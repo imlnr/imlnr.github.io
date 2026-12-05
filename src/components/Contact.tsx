@@ -29,6 +29,7 @@ export function Contact() {
       id="contact"
       className="contact-section section shell"
       aria-labelledby="contact-title"
+      tabIndex={-1}
     >
       <div className="contact-glow" />
       <div className="contact-content" data-reveal>
@@ -43,6 +44,11 @@ export function Contact() {
           ))}
         </h2>
         <p data-enter="third">{contact.description}</p>
+        {personal.opportunities.contactPreference && (
+          <p className="contact-preference">
+            {personal.opportunities.contactPreference}
+          </p>
+        )}
         <div className="contact-cards" data-enter="third">
           {contact.options.map((option, index) => (
             <a
@@ -95,6 +101,19 @@ export function Contact() {
           ))}
         </nav>
         <ContactChannels />
+        <p className="contact-location">
+          {personal.locationShort} · {personal.opportunities.timezone}
+        </p>
+        <details className="resume-help">
+          <summary>Need the resume PDF?</summary>
+          <p>
+            The Resume button opens a preview and downloads a copy. You can also{" "}
+            <a href={personal.resume} download={personal.resumeDownloadName}>
+              download the PDF directly
+            </a>
+            .
+          </p>
+        </details>
       </div>
     </section>
   );

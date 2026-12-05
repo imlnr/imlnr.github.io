@@ -9,8 +9,6 @@
       "technologies": [
         "React.js",
         "Next.js",
-        "TypeScript",
-        "JavaScript",
         "Redux",
         "ReactFlow",
         "Tailwind CSS",
@@ -20,7 +18,14 @@
       ],
       "example": "Visual workflow tools and role-specific dashboards.",
       "sceneTitle": "Interface",
-      "sceneSubtitle": "React / Next.js"
+      "sceneSubtitle": "React / Next.js",
+      "evidenceLinks": [
+        {
+          "label": "Explore relevant work",
+          "href": "#details-coachmaster"
+        }
+      ],
+      "context": "Professional focus: React, Next.js, Redux, and ReactFlow"
     },
     {
       "id": "backend",
@@ -31,6 +36,7 @@
       "technologies": [
         "Node.js",
         "Express.js",
+        "GraphQL",
         "FastAPI",
         "PostgreSQL",
         "MongoDB",
@@ -42,7 +48,14 @@
       ],
       "example": "Authentication, secure file access, and payment integrations.",
       "sceneTitle": "API",
-      "sceneSubtitle": "Node.js / Express"
+      "sceneSubtitle": "Node.js / Express",
+      "evidenceLinks": [
+        {
+          "label": "Explore relevant work",
+          "href": "#details-skydrive"
+        }
+      ],
+      "context": "Across professional and personal projects"
     },
     {
       "id": "automation",
@@ -50,21 +63,31 @@
       "icon": "workflow",
       "headline": "Make the moving parts work together.",
       "description": "Background jobs, scheduled workflows, real-time updates, and AI features integrated into real applications.",
-      "technologies": [
-        "BullMQ",
-        "Server-Sent Events",
-        "OpenAI API",
-        "AWS S3",
-        "Stripe",
-        "Razorpay",
-        "SMTP",
-        "Git",
-        "Python",
-        "Java"
-      ],
+      "technologies": ["BullMQ", "Server-Sent Events", "OpenAI API"],
       "example": "Campaign scheduling and AI-assisted learning.",
       "sceneTitle": "Automation",
-      "sceneSubtitle": "BullMQ / OpenAI"
+      "sceneSubtitle": "BullMQ / OpenAI",
+      "evidenceLinks": [
+        {
+          "label": "Explore relevant work",
+          "href": "#details-social-campaign-automation"
+        }
+      ],
+      "context": "Used in professional work"
+    }
+  ],
+  "supportingGroups": [
+    {
+      "label": "Languages",
+      "technologies": ["JavaScript", "TypeScript", "Python", "Java"]
+    },
+    {
+      "label": "Cloud & integrations",
+      "technologies": ["AWS S3", "Stripe", "Razorpay", "SMTP"]
+    },
+    {
+      "label": "Developer tools",
+      "technologies": ["Git", "Codex"]
     }
   ]
 }

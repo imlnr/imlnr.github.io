@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { StaticImage } from "@/components/StaticImage";
 import {
   certifications,
   dateLabel,
@@ -23,16 +23,21 @@ import { ResumeLink } from "@/components/ResumeLink";
 export const metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
+  const currentRole = experience.find((item) => !item.endDate);
+  const firstYear = experience
+    .map((item) => item.startDate.slice(0, 4))
+    .sort()[0];
   const featured = projects.filter((project) => project.featured);
   const archived = projects.filter((project) => !project.featured);
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1}>
       <section className="hero shell" aria-labelledby="hero-title">
         <div className="hero-copy">
           <div className="hero-eyebrow">
             <span className="status-dot" />
             {personal.hero.eyebrow}
           </div>
+          <p className="hero-name">{personal.displayName}</p>
           <h1 id="hero-title">
             {personal.hero.headline.map((line, index) => (
               <span key={line} className={index === 1 ? "gradient-text" : ""}>
@@ -41,6 +46,27 @@ export default function Home() {
             ))}
           </h1>
           <p className="hero-description">{personal.hero.description}</p>
+          <div className="professional-summary">
+            {currentRole && (
+              <span>
+                {currentRole.role} · {currentRole.company}
+              </span>
+            )}
+            {firstYear && (
+              <span>Professional experience since {firstYear}</span>
+            )}
+          </div>
+          {(personal.opportunities.availability ||
+            personal.opportunities.workArrangements.length > 0) && (
+            <p className="opportunity-summary">
+              {[
+                personal.opportunities.availability,
+                ...personal.opportunities.workArrangements,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          )}
           <div className="hero-actions">
             <a className="button button-primary" href="#work">
               {personal.hero.primaryAction}
@@ -86,6 +112,7 @@ export default function Home() {
         id="work"
         className="section shell work-section"
         aria-label="Selected work"
+        tabIndex={-1}
       >
         <SectionHeading content={site.sections.work} number="01" />
         <ProjectStack>
@@ -101,9 +128,15 @@ export default function Home() {
                   <span className="eyebrow">{project.category}</span>
                   <h3>{project.title}</h3>
                   <span className="project-kind">{project.kind}</span>
+                  <span className="project-role">{project.role}</span>
                 </div>
                 <div className="project-summary">
                   <p>{project.description}</p>
+                  {project.resultSummary && (
+                    <p className="project-result">
+                      <strong>Built:</strong> {project.resultSummary}
+                    </p>
+                  )}
                   <div className="tech-list">
                     {project.technologies.map((item) => (
                       <span key={item}>{item}</span>
@@ -158,7 +191,7 @@ export default function Home() {
                 >
                   {project.image && (
                     <div className="archive-image">
-                      <Image
+                      <StaticImage
                         src={project.image}
                         alt={project.imageAlt ?? project.title}
                         width={600}
@@ -180,7 +213,12 @@ export default function Home() {
         )}
       </section>
 
-      <section id="expertise" className="section shell" aria-label="Expertise">
+      <section
+        id="expertise"
+        className="section shell"
+        aria-label="Expertise"
+        tabIndex={-1}
+      >
         <SectionHeading content={site.sections.expertise} number="02" />
         <Expertise />
       </section>
@@ -189,6 +227,7 @@ export default function Home() {
         id="experience"
         className="section shell"
         aria-label="Experience"
+        tabIndex={-1}
       >
         <SectionHeading content={site.sections.experience} number="03" />
         <div className="experience-list">
@@ -238,12 +277,7 @@ export default function Home() {
               <article key={service.id} className="service-card" data-reveal>
                 <div className="service-top">
                   <span className="large-icon">
-                    <Icon
-                      name={
-                        service.icon === "sparkles" ? "spark" : service.icon
-                      }
-                      size={26}
-                    />
+                    <Icon name={service.icon} size={26} />
                   </span>
                   <span className="mono">0{index + 1}</span>
                 </div>
@@ -269,6 +303,7 @@ export default function Home() {
         id="about"
         className="section shell about-section"
         aria-labelledby="about-title"
+        tabIndex={-1}
       >
         <div className="about-portrait" data-reveal>
           <div className="portrait-orbits" aria-hidden="true">
@@ -277,7 +312,7 @@ export default function Home() {
             <span />
           </div>
           <div className="portrait-frame">
-            <Image
+            <StaticImage
               src={personal.portrait}
               alt={personal.displayName}
               width={1054}
@@ -325,7 +360,15 @@ export default function Home() {
                   const content = (
                     <>
                       <Icon name="shield" size={16} />
-                      <span className="certification-title">{item.title}</span>
+                      <span className="certification-title">
+                        {item.title}
+                        <small>
+                          {item.issuer}
+                          {item.issuedDate
+                            ? ` · ${dateLabel(item.issuedDate)}`
+                            : ""}
+                        </small>
+                      </span>
                     </>
                   );
                   return (

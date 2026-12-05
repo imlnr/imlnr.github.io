@@ -4,7 +4,7 @@
       "id": "applications",
       "icon": "layers",
       "title": "Web applications",
-      "description": "From responsive interfaces to authentication and connected backend features.",
+      "description": "A responsive dashboard or full-stack application with reusable interfaces, authentication, and connected backend features.",
       "deliverables": [
         "Product dashboards",
         "Full-stack applications",
@@ -15,7 +15,7 @@
       "id": "integrations",
       "icon": "workflow",
       "title": "APIs & automation",
-      "description": "Connect your tools and move repetitive work into dependable background workflows.",
+      "description": "An API integration or background workflow that connects your tools and handles scheduled work.",
       "deliverables": [
         "Third-party integrations",
         "Scheduled workflows",
@@ -24,9 +24,9 @@
     },
     {
       "id": "ai",
-      "icon": "sparkles",
+      "icon": "spark",
       "title": "AI-powered features",
-      "description": "Bring AI assistance into the workflows your customers already use.",
+      "description": "An AI-assisted feature embedded in an existing application, with a clear user flow and connected service APIs.",
       "deliverables": [
         "AI chat experiences",
         "LLM API integrations",

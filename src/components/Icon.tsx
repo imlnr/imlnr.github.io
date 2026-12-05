@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { IconName } from "@/lib/iconNames.mjs";
 
 export function Icon({
   name,
@@ -9,7 +10,7 @@ export function Icon({
   size?: number;
   style?: CSSProperties;
 }) {
-  const paths: Record<string, React.ReactNode> = {
+  const paths: Record<IconName, React.ReactNode> = {
     layers: (
       <>
         <path d="m12 3 9 5-9 5-9-5 9-5Z" />
@@ -130,7 +131,7 @@ export function Icon({
       aria-hidden="true"
       style={style}
     >
-      {paths[name] ?? paths.code}
+      {paths[name as IconName] ?? paths.code}
     </svg>
   );
 }

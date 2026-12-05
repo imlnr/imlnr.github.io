@@ -8,8 +8,48 @@ import { ResumeLink } from "./ResumeLink";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState("");
   const menuButton = useRef<HTMLButtonElement>(null);
   const { light, motion, toggleTheme, toggleMotion } = usePreferences();
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const threshold = 160;
+      let active = "";
+      site.navigation.forEach(({ href }) => {
+        const section = document.getElementById(href.split("#")[1]);
+        if (section && section.getBoundingClientRect().top <= threshold)
+          active = href;
+      });
+      setCurrent(active);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const desktop = matchMedia("(min-width: 801px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    update();
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("scroll", schedule);
+      removeEventListener("resize", schedule);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
+  }, []);
+  function navigate(href: string) {
+    setOpen(false);
+    requestAnimationFrame(() => {
+      document
+        .getElementById(href.split("#")[1])
+        ?.focus({ preventScroll: true });
+    });
+  }
   useEffect(() => {
     if (!open) return;
     const escape = (event: KeyboardEvent) => {
@@ -22,7 +62,13 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", escape);
   }, [open]);
   return (
-    <header className="site-header">
+    <header
+      className="site-header"
+      onBlur={(event) => {
+        if (open && !event.currentTarget.contains(event.relatedTarget))
+          setOpen(false);
+      }}
+    >
       <div className="shell header-inner">
         <a
           className="brand"
@@ -35,7 +81,11 @@ export function SiteHeader() {
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {site.navigation.map((item) => (
-            <a href={item.href} key={item.href}>
+            <a
+              href={item.href}
+              key={item.href}
+              aria-current={current === item.href ? "location" : undefined}
+            >
               {item.label}
             </a>
           ))}
@@ -88,13 +138,15 @@ export function SiteHeader() {
         hidden={!open}
       >
         {site.navigation.map((item) => (
-          <a href={item.href} onClick={() => setOpen(false)} key={item.href}>
+          <a
+            href={item.href}
+            onClick={() => navigate(item.href)}
+            key={item.href}
+            aria-current={current === item.href ? "location" : undefined}
+          >
             {item.label}
           </a>
         ))}
-        <a href="/#contact" onClick={() => setOpen(false)}>
-          Contact
-        </a>
         <ResumeLink onActivate={() => setOpen(false)}>
           {personal.resumeLabel}
         </ResumeLink>

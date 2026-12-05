@@ -4,21 +4,9 @@
     "hint": "Explore the layers",
     "footer": "One product. Every layer.",
     "interfaceTitle": "Thoughtful interfaces",
-    "interfaceLabels": [
-      "Design",
-      "Build",
-      "Refine"
-    ],
-    "apiLines": [
-      "GET /api/possibilities",
-      "auth: verified",
-      "status: 200 OK"
-    ],
-    "automationLabels": [
-      "Trigger",
-      "Process",
-      "Deliver"
-    ]
+    "interfaceLabels": ["Design", "Build", "Refine"],
+    "apiLines": ["GET /api/possibilities", "auth: verified", "status: 200 OK"],
+    "automationLabels": ["Trigger", "Process", "Deliver"]
   },
   "learning": {
     "eyebrow": "Learning, connected",
@@ -40,7 +28,7 @@
         "detail": "The right tools for each role"
       }
     ],
-    "caption": "Concept illustration · Learning platform capabilities",
+    "caption": "Concept illustration \u00b7 Learning platform capabilities",
     "workspace": {
       "label": "Learning workspace",
       "course": "Product onboarding",
@@ -54,12 +42,7 @@
       "assistantPrompt": "Help me understand this lesson.",
       "assistantResponse": "Connect the key ideas, then try them in context.",
       "accessLabel": "One platform. The right access.",
-      "roles": [
-        "Employee",
-        "User",
-        "HR",
-        "Admin"
-      ]
+      "roles": ["Employee", "User", "HR", "Admin"]
     }
   },
   "workflow": {
@@ -87,16 +70,96 @@
         "description": "The background task reaches its result."
       }
     ],
-    "caption": "Interactive concept · Illustrative background processing",
+    "caption": "Interactive engineering example \u00b7 Scenarios illustrate patterns, not verified production behavior",
     "canvasLabel": "Campaign orchestration",
     "eventLabel": "Example task",
     "eventName": "campaign.publish",
-    "stepLabel": "Explore each step or run the example."
+    "stepLabel": "Explore each step or run the example.",
+    "scenarios": [
+      {
+        "id": "success",
+        "label": "Successful job",
+        "steps": [
+          {
+            "label": "Request",
+            "icon": "code",
+            "description": "A campaign task enters the system."
+          },
+          {
+            "label": "Queue",
+            "icon": "layers",
+            "description": "The task is queued for background processing."
+          },
+          {
+            "label": "Worker",
+            "icon": "workflow",
+            "description": "A worker processes the scheduled task."
+          },
+          {
+            "label": "Result",
+            "icon": "check",
+            "description": "The background task reaches its result."
+          }
+        ]
+      },
+      {
+        "id": "retry",
+        "label": "Temporary failure & retry",
+        "steps": [
+          {
+            "label": "Request",
+            "icon": "code",
+            "description": "An illustrative publish request is accepted with a job identifier."
+          },
+          {
+            "label": "Failure",
+            "icon": "close",
+            "description": "The provider is temporarily unavailable. The worker records the failed attempt instead of reporting success."
+          },
+          {
+            "label": "Retry",
+            "icon": "workflow",
+            "description": "After a bounded delay, a worker retries. A production system should cap retries and surface exhausted jobs for review."
+          },
+          {
+            "label": "Result",
+            "icon": "check",
+            "description": "A successful retry completes the example. The interface can show the final job status."
+          }
+        ]
+      },
+      {
+        "id": "duplicate",
+        "label": "Duplicate request",
+        "steps": [
+          {
+            "label": "Request",
+            "icon": "code",
+            "description": "An illustrative publish request includes a stable job identifier."
+          },
+          {
+            "label": "Repeat",
+            "icon": "copy",
+            "description": "The same request arrives again, for example after a client reconnects."
+          },
+          {
+            "label": "Check",
+            "icon": "shield",
+            "description": "The system checks the identifier before repeating the external action. This illustrates idempotency."
+          },
+          {
+            "label": "Result",
+            "icon": "check",
+            "description": "The existing job result is returned. No second publish action is started in this example."
+          }
+        ]
+      }
+    ]
   },
   "imagePreview": {
     "overviewLabel": "Interface overview",
     "detailLabel": "A closer look",
     "openLabel": "Open full screenshot",
-    "caption": "Original project screenshot · Detail enlarged from the same image"
+    "caption": "Original project screenshot \u00b7 Detail enlarged from the same image"
   }
 }

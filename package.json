@@ -5,9 +5,16 @@
   "scripts": {
     "dev": "next dev",
     "validate:content": "node scripts/validate-content.mjs",
-    "prebuild": "npm run validate:content",
+    "prebuild": "npm run validate:content && npm run prepare:assets",
     "build": "next build",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "prepare:assets": "node scripts/prepare-assets.mjs",
+    "predev": "npm run prepare:assets",
+    "preview": "node scripts/serve-static.mjs",
+    "test:e2e": "playwright test",
+    "check:links": "node scripts/check-links.mjs",
+    "check:links:external": "node scripts/check-links.mjs --external",
+    "audit:performance": "node scripts/performance-audit.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -15,12 +22,19 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.7.0",
+    "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wawoff2": "^2.0.1"
   },
   "engines": {
     "node": ">=24 <25"

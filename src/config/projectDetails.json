@@ -10,15 +10,9 @@
       "visual": "learning",
       "image": null,
       "imageAlt": null,
-      "description": "Learning experiences with AI assistance and access tailored to each user’s role.",
+      "description": "Learning experiences with AI assistance and access tailored to each user\u2019s role.",
       "role": "Full-stack development",
-      "technologies": [
-        "React",
-        "Node.js",
-        "MongoDB",
-        "OpenAI",
-        "AWS S3"
-      ],
+      "technologies": ["React", "Node.js", "MongoDB", "OpenAI", "AWS S3"],
       "links": [],
       "overview": "Contributed full-stack features to a learning platform, spanning course management, onboarding, AI chat, and role-specific dashboards.",
       "challenge": "Bring learning, AI assistance, and secure role-specific access together in the same application.",
@@ -31,7 +25,7 @@
       "decisions": [
         {
           "title": "Access follows the role",
-          "description": "Role-based authorization supports different experiences for Employee, User, HR, and Admin roles."
+          "description": "Role-based authorization supports different dashboard experiences for Employee, User, HR, and Admin. This separates a user\u2019s identity from the actions they are allowed to perform."
         },
         {
           "title": "Integrations serve the workflow",
@@ -39,7 +33,31 @@
         }
       ],
       "outcome": "Delivered connected learning features across the frontend and backend, including AI assistance, authentication, and third-party integrations.",
-      "note": "This summary describes my contributions. The capability illustration is conceptual; it is not a screenshot of the application."
+      "note": "This summary describes my contributions. The capability illustration is conceptual; it is not a screenshot of the application.",
+      "order": 1,
+      "visible": true,
+      "startDate": null,
+      "endDate": null,
+      "team": null,
+      "ownership": "Contributed course management, onboarding, AI integration, authentication, and third-party service integrations.",
+      "resultSummary": "Courses, role-specific dashboards, and AI assistance connected in one learning platform.",
+      "metrics": [],
+      "evidence": [],
+      "media": [],
+      "architecture": [
+        {
+          "label": "Interface",
+          "detail": "Courses, onboarding, role-specific dashboards"
+        },
+        {
+          "label": "Application services",
+          "detail": "Authentication, permissions, AI assistance"
+        },
+        {
+          "label": "Integrations",
+          "detail": "OpenAI, S3, payments, email, video"
+        }
+      ]
     },
     {
       "id": "social-automation",
@@ -53,12 +71,7 @@
       "imageAlt": null,
       "description": "Scheduled campaigns and multi-step workflows, coordinated behind the scenes.",
       "role": "Backend development",
-      "technologies": [
-        "Node.js",
-        "Express",
-        "BullMQ",
-        "REST APIs"
-      ],
+      "technologies": ["Node.js", "Express", "BullMQ", "REST APIs"],
       "links": [],
       "overview": "Developed backend services and asynchronous workflows for social campaign automation, including scheduled publishing and third-party integrations.",
       "challenge": "Coordinate multi-step tasks and scheduled campaigns independently of synchronous API requests.",
@@ -70,7 +83,7 @@
       "decisions": [
         {
           "title": "Separate requests from background work",
-          "description": "Queue-based processing lets longer-running tasks execute independently of the API request lifecycle."
+          "description": "Moving scheduled work into BullMQ jobs separates execution from the API response. This introduces job-state coordination, while allowing the request and background work to follow separate lifecycles."
         },
         {
           "title": "Make scheduled work explicit",
@@ -78,7 +91,31 @@
         }
       ],
       "outcome": "Implemented background-processing workflows that separate scheduled campaign tasks from synchronous API operations.",
-      "note": "The interactive diagram is an illustrative explanation of queue-based processing, not live activity or an exact production architecture."
+      "note": "The interactive diagram is an illustrative explanation of queue-based processing, not live activity or an exact production architecture.",
+      "order": 2,
+      "visible": true,
+      "startDate": null,
+      "endDate": null,
+      "team": null,
+      "ownership": "Developed backend APIs and asynchronous workflows for scheduling and campaign execution.",
+      "resultSummary": "Scheduled publishing runs through background jobs independently of API requests.",
+      "metrics": [],
+      "evidence": [],
+      "media": [],
+      "architecture": [
+        {
+          "label": "Request",
+          "detail": "A campaign action reaches the API"
+        },
+        {
+          "label": "Queue & worker",
+          "detail": "Background jobs coordinate scheduled work"
+        },
+        {
+          "label": "Platform APIs",
+          "detail": "Integrations carry out the campaign action"
+        }
+      ]
     },
     {
       "id": "skydrive",
@@ -134,7 +171,18 @@
         "detailDescription": "Folder-based organization with familiar navigation.",
         "detailAlt": "Enlarged SkyDrive screenshot showing the file folders",
         "detailPosition": "folders"
-      }
+      },
+      "order": 3,
+      "visible": true,
+      "startDate": null,
+      "endDate": null,
+      "team": null,
+      "ownership": "Built the React interface and connected it to Node.js, Express, MongoDB, and Redux.",
+      "resultSummary": "A working file-and-folder interface connected to backend services.",
+      "metrics": [],
+      "evidence": [],
+      "media": [],
+      "architecture": []
     },
     {
       "id": "ecommerce",
@@ -148,12 +196,7 @@
       "imageAlt": "Ecommerce App interface",
       "description": "Product browsing and shopping cart experiences.",
       "role": "Web development",
-      "technologies": [
-        "React",
-        "Node.js",
-        "Express",
-        "Redux"
-      ],
+      "technologies": ["React", "Node.js", "Express", "Redux"],
       "links": [
         {
           "label": "Source code",
@@ -164,14 +207,25 @@
           "url": "https://amijaan.vercel.app/"
         }
       ],
-      "overview": "Product browsing and shopping cart experiences.",
-      "challenge": "Explore product-focused web development through an end-to-end project.",
+      "overview": "AMIJAAN brings product browsing, a shopping cart, login, and signup into a React interface built with Material UI.",
+      "challenge": "Keep product discovery, cart state, and account screens consistent across a multi-screen shopping flow.",
       "contributions": [
-        "Developed the application using React, Node.js, Express, Redux."
+        "Worked on the React commerce interface, with product, cart, and account screens."
       ],
       "decisions": [],
-      "outcome": "Explore the source repository and live application for the project implementation.",
-      "note": ""
+      "outcome": "Connected the core shopping and account screens in a deployed commerce project.",
+      "note": "",
+      "order": 4,
+      "visible": true,
+      "startDate": null,
+      "endDate": null,
+      "team": null,
+      "ownership": "Worked on product browsing and cart state using React, Node.js, Express, Redux.",
+      "resultSummary": "Product browsing and shopping cart experiences.",
+      "metrics": [],
+      "evidence": [],
+      "media": [],
+      "architecture": []
     },
     {
       "id": "petpals",
@@ -185,11 +239,7 @@
       "imageAlt": "PetPals interface",
       "description": "Connecting animals with loving homes.",
       "role": "Web development",
-      "technologies": [
-        "React",
-        "Node.js",
-        "MongoDB"
-      ],
+      "technologies": ["React", "Node.js", "MongoDB"],
       "links": [
         {
           "label": "Source code",
@@ -201,13 +251,24 @@
         }
       ],
       "overview": "Connecting animals with loving homes.",
-      "challenge": "Explore product-focused web development through an end-to-end project.",
+      "challenge": "Build a clear pet adoption experience around an adoption-focused interface and connected application data.",
       "contributions": [
-        "Developed the application using React, Node.js, MongoDB."
+        "Worked on an adoption-focused interface and connected application data using React, Node.js, MongoDB."
       ],
       "decisions": [],
-      "outcome": "Explore the source repository and live application for the project implementation.",
-      "note": ""
+      "outcome": "Connecting animals with loving homes. The source and linked application provide a closer look at the implementation.",
+      "note": "",
+      "order": 5,
+      "visible": true,
+      "startDate": null,
+      "endDate": null,
+      "team": null,
+      "ownership": "Worked on an adoption-focused interface and connected application data using React, Node.js, MongoDB.",
+      "resultSummary": "Connecting animals with loving homes.",
+      "metrics": [],
+      "evidence": [],
+      "media": [],
+      "architecture": []
     },
     {
       "id": "edusprint",
@@ -221,11 +282,7 @@
       "imageAlt": "EduSprint interface",
       "description": "A course discovery and learning platform.",
       "role": "Web development",
-      "technologies": [
-        "React",
-        "Redux",
-        "CSS"
-      ],
+      "technologies": ["React", "Redux", "CSS"],
       "links": [
         {
           "label": "Source code",
@@ -236,32 +293,44 @@
           "url": "https://edusprint.vercel.app/"
         }
       ],
-      "overview": "A course discovery and learning platform.",
-      "challenge": "Explore product-focused web development through an end-to-end project.",
+      "overview": "EduSprint is a course discovery platform with login, signup, course exploration, and profile management. React and Redux handle the interface and shared state, with Chakra UI styling.",
+      "challenge": "Keep course exploration and account flows coherent across the learning experience.",
       "contributions": [
-        "Developed the application using React, Redux, CSS."
+        "Contributed to the React learning platform and its course and account interfaces."
       ],
       "decisions": [],
-      "outcome": "Explore the source repository and live application for the project implementation.",
-      "note": ""
+      "outcome": "A deployed learning project that connects course exploration with user account pages.",
+      "note": "",
+      "order": 6,
+      "visible": true,
+      "startDate": null,
+      "endDate": null,
+      "team": null,
+      "ownership": "Worked on course browsing and learning content using React, Redux, CSS.",
+      "resultSummary": "A course discovery and learning platform.",
+      "metrics": [],
+      "evidence": [
+        {
+          "label": "Project documentation",
+          "url": "https://github.com/imlnr/software-kalaakar-5678#readme"
+        }
+      ],
+      "media": [],
+      "architecture": []
     },
     {
       "id": "pokedex",
       "slug": "pokedex",
-      "title": "PokéDex",
+      "title": "Pok\u00e9Dex",
       "category": "Interactive discovery",
       "kind": "Personal project",
       "featured": false,
       "visual": "image",
       "image": "/images/projects/pokedex.webp",
-      "imageAlt": "PokéDex interface",
-      "description": "Browse and explore Pokémon information.",
+      "imageAlt": "Pok\u00e9Dex interface",
+      "description": "Browse and explore Pok\u00e9mon information.",
       "role": "Web development",
-      "technologies": [
-        "React",
-        "Node.js",
-        "Redux"
-      ],
+      "technologies": ["React", "Node.js", "Redux"],
       "links": [
         {
           "label": "Source code",
@@ -272,14 +341,30 @@
           "url": "https://gallgher-and-mohan.vercel.app/"
         }
       ],
-      "overview": "Browse and explore Pokémon information.",
-      "challenge": "Explore product-focused web development through an end-to-end project.",
+      "overview": "A React and Node.js application for searching and browsing Pok\u00e9mon, with detailed views backed by Pok\u00e9API data.",
+      "challenge": "Make a large external dataset easy to explore while keeping navigation between individual Pok\u00e9mon clear.",
       "contributions": [
-        "Developed the application using React, Node.js, Redux."
+        "Worked on the Pok\u00e9mon browsing and detail experience in the React and Node.js application."
       ],
       "decisions": [],
-      "outcome": "Explore the source repository and live application for the project implementation.",
-      "note": ""
+      "outcome": "A deployed Pok\u00e9API-backed explorer with a searchable catalog and individual Pok\u00e9mon details.",
+      "note": "",
+      "order": 7,
+      "visible": true,
+      "startDate": null,
+      "endDate": null,
+      "team": null,
+      "ownership": "Worked on browsing and presenting Pok\u00e9mon information using React, Node.js, Redux.",
+      "resultSummary": "Browse and explore Pok\u00e9mon information.",
+      "metrics": [],
+      "evidence": [
+        {
+          "label": "Project documentation",
+          "url": "https://github.com/imlnr/pokedex#readme"
+        }
+      ],
+      "media": [],
+      "architecture": []
     }
   ]
 }

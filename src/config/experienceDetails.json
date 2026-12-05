@@ -9,11 +9,20 @@
       "endDate": null,
       "summary": "Building the systems behind automation and AI-powered learning.",
       "highlights": [
-        "Develop and maintain REST APIs for campaign management, scheduled publishing, analytics, and third-party integrations.",
-        "Implement BullMQ queues, workers, and scheduled jobs for multi-step background workflows.",
-        "Build role-based access control and real-time updates with Server-Sent Events across Node.js and React."
+        "Connect campaign management, scheduled publishing, analytics, and third-party integrations through maintained REST APIs.",
+        "Move multi-step scheduled work into BullMQ queues and workers so it can run independently of API requests.",
+        "Connect role-based permissions and real-time job updates across Node.js and React using access control and Server-Sent Events."
       ],
-      "technologies": ["Node.js", "Express", "BullMQ", "React", "SSE", "RBAC"]
+      "technologies": [
+        "Node.js",
+        "Express",
+        "BullMQ",
+        "React",
+        "SSE",
+        "RBAC",
+        "GraphQL",
+        "Codex"
+      ]
     },
     {
       "id": "affinate",
@@ -24,9 +33,9 @@
       "endDate": "2025-07",
       "summary": "Connecting visual workflows, reusable interfaces, and payment experiences.",
       "highlights": [
-        "Developed a visual workflow platform with Next.js and ReactFlow, including custom nodes and drag-and-drop interactions.",
-        "Built meeting scheduling and slot management with Stripe and Razorpay integrations.",
-        "Created reusable frontend components and improved application state management with Redux."
+        "Built custom nodes and drag-and-drop interactions so users could compose workflows visually with Next.js and ReactFlow.",
+        "Connected meeting scheduling and slot management to Stripe and Razorpay payment flows.",
+        "Created reusable frontend components and shared Redux state for consistent interactions across the application."
       ],
       "technologies": ["Next.js", "ReactFlow", "Redux", "Stripe", "Razorpay"]
     }

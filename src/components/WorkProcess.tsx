@@ -8,6 +8,7 @@ export function WorkProcess() {
   return (
     <section
       id="process"
+      tabIndex={-1}
       className="section shell process-section"
       aria-label="How I work"
     >
@@ -45,6 +46,14 @@ export function WorkProcess() {
               </div>
               <h4>{step.headline}</h4>
               <p>{step.description}</p>
+              {step.example && (
+                <p className="process-example">
+                  {step.example.text}{" "}
+                  <a className="text-link" href={step.example.href}>
+                    {step.example.label}
+                  </a>
+                </p>
+              )}
               <ul>
                 {step.deliverables.map((item) => (
                   <li key={item}>

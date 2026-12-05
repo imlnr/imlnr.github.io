@@ -43,6 +43,7 @@ type Certification = {
   title: string;
   issuer: string;
   url: string | null;
+  issuedDate?: string | null;
 };
 export type SkillCategory = {
   id: string;
@@ -54,6 +55,8 @@ export type SkillCategory = {
   example: string;
   sceneTitle: string;
   sceneSubtitle: string;
+  context?: string;
+  evidenceLinks?: { label: string; href: string }[];
 };
 export type Project = {
   id: string;
@@ -81,12 +84,37 @@ export type Project = {
   decisions: { title: string; description: string }[];
   outcome: string;
   note: string;
+  order?: number;
+  visible?: boolean;
+  startDate?: string | null;
+  endDate?: string | null;
+  team?: string | null;
+  ownership?: string;
+  resultSummary?: string;
+  metrics?: { value: string; label: string; context?: string }[];
+  evidence?: { label: string; url: string }[];
+  media?: {
+    kind: "image" | "video";
+    src: string;
+    alt: string;
+    caption: string;
+  }[];
+  architecture?: { label: string; detail: string }[];
 };
-type Personal = Omit<typeof personalDetails, "socials"> & { socials: Social[] };
+type Personal = Omit<typeof personalDetails, "socials" | "opportunities"> & {
+  socials: Social[];
+  opportunities: {
+    availability: string | null;
+    workArrangements: string[];
+    timezone: string;
+    contactPreference: string | null;
+  };
+};
 export const personal: Personal = personalDetails;
 export const education: Education[] = educationDetails.items;
 export const experience: Experience[] = experienceDetails.items;
 export const skills: SkillCategory[] = skillsDetails.categories;
+export const supportingSkills = skillsDetails.supportingGroups;
 export const services: Service[] = servicesDetails.items;
 export const certifications: Certification[] = certificationDetails.items;
 type Contact = Omit<typeof contactDetails, "options"> & {
@@ -120,13 +148,20 @@ type Presentation = {
     eventName: string;
     stepLabel: string;
     steps: { label: string; icon: string; description: string }[];
+    scenarios: {
+      id: string;
+      label: string;
+      steps: { label: string; icon: string; description: string }[];
+    }[];
   };
   imagePreview: typeof presentationDetails.imagePreview;
 };
 export const contact: Contact = contactDetails;
 export const site: Site = siteDetails;
 export const footer = footerDetails;
-export const projects: Project[] = projectDetails.items;
+export const projects: Project[] = (projectDetails.items as Project[])
+  .filter((project) => project.visible !== false)
+  .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
 export const presentation: Presentation = presentationDetails;
 export const process: Omit<typeof processDetails, "items"> & {
   items: {
@@ -137,6 +172,7 @@ export const process: Omit<typeof processDetails, "items"> & {
     description: string;
     deliverables: string[];
     diagram: string[];
+    example?: { text: string; href: string; label: string };
   }[];
 } = processDetails;
 

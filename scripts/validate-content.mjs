@@ -1,5 +1,6 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve, sep } from "node:path";
+import { iconNames } from "../src/lib/iconNames.mts";
 
 const root = resolve(import.meta.dirname, "..");
 const publicRoot = resolve(root, "public");
@@ -30,7 +31,7 @@ function visit(value, at) {
   for (const [key, item] of Object.entries(value)) {
     const label = `${at}.${key}`;
     if (
-      ["startDate", "endDate"].includes(key) &&
+      ["startDate", "endDate", "issuedDate"].includes(key) &&
       item !== null &&
       !/^\d{4}-(0[1-9]|1[0-2])$/.test(item)
     )
@@ -45,6 +46,19 @@ function visit(value, at) {
     }
     if (["image", "portrait", "resume"].includes(key) && item !== null)
       localAsset(item, label);
+    if (key === "icon" && !iconNames.includes(item))
+      fail(label, `unknown icon ${item}`);
+    if (key === "src" && typeof item === "string") {
+      if (item.startsWith("/")) localAsset(item, label);
+      else {
+        try {
+          if (new URL(item).protocol !== "https:")
+            fail(label, "use HTTPS for remote media");
+        } catch {
+          fail(label, "invalid media URL");
+        }
+      }
+    }
     visit(item, label);
   }
   if (value.startDate && value.endDate && value.endDate < value.startDate)
@@ -81,6 +95,8 @@ if (!configs["skillsDetails.json"]?.categories?.length)
   fail("skillsDetails.json", "include at least one category");
 if (!configs["presentationDetails.json"]?.workflow?.steps?.length)
   fail("presentationDetails.json", "include at least one workflow step");
+if (!configs["presentationDetails.json"]?.workflow?.scenarios?.length)
+  fail("presentationDetails.json", "include at least one workflow scenario");
 const slugs = new Set();
 for (const step of configs["processDetails.json"]?.items ?? []) {
   for (const key of ["id", "label", "icon", "headline", "description"])
@@ -140,8 +156,79 @@ for (const project of configs["projectDetails.json"]?.items ?? []) {
     if (!["folders", "center"].includes(project.preview.detailPosition))
       fail(at, "preview.detailPosition must be folders or center");
   }
+  if (project.visible !== undefined && typeof project.visible !== "boolean")
+    fail(at, "visible must be a boolean");
+  if (
+    project.order !== undefined &&
+    (!Number.isInteger(project.order) || project.order < 0)
+  )
+    fail(at, "order must be a non-negative integer");
+  for (const key of ["team", "ownership", "resultSummary"])
+    if (project[key] != null && typeof project[key] !== "string")
+      fail(at, `${key} must be text or null`);
+  for (const [key, fields] of Object.entries({
+    metrics: ["value", "label"],
+    evidence: ["label", "url"],
+    architecture: ["label", "detail"],
+    media: ["kind", "src", "alt", "caption"],
+  })) {
+    if (project[key] === undefined) continue;
+    if (!Array.isArray(project[key])) {
+      fail(at, `${key} must be an array`);
+      continue;
+    }
+    for (const item of project[key])
+      for (const field of fields)
+        if (typeof item[field] !== "string" || !item[field].trim())
+          fail(at, `${key}.${field} is required`);
+  }
+  for (const media of project.media ?? [])
+    if (!["image", "video"].includes(media.kind))
+      fail(at, "media kind must be image or video");
+}
+const anchors = new Set([
+  "top",
+  "main",
+  "work",
+  "expertise",
+  "experience",
+  "about",
+  "process",
+  "contact",
+  ...[...slugs].flatMap((slug) => [`details-${slug}`, `project-${slug}`]),
+]);
+function checkHashes(value, at) {
+  if (!value || typeof value !== "object") return;
+  for (const [key, item] of Object.entries(value)) {
+    if (
+      key === "href" &&
+      typeof item === "string" &&
+      /^\/?#/.test(item) &&
+      !anchors.has(item.split("#")[1])
+    )
+      fail(at, `unknown section ${item}`);
+    checkHashes(item, `${at}.${key}`);
+  }
+}
+checkHashes(configs, "config");
+for (const scenario of configs["presentationDetails.json"]?.workflow
+  ?.scenarios ?? []) {
+  if (!scenario.id || !scenario.label || !scenario.steps?.length)
+    fail("workflow", "each scenario requires an id, label and steps");
+  for (const step of scenario.steps ?? [])
+    if (!step.label?.trim() || !step.description?.trim())
+      fail("workflow", "each step needs a label and description");
 }
 const personal = configs["personalDetails.json"];
+const opportunities = personal?.opportunities;
+if (
+  !Array.isArray(opportunities?.workArrangements) ||
+  opportunities.workArrangements.some((item) => typeof item !== "string")
+)
+  fail("personalDetails.json", "workArrangements must be an array of strings");
+for (const key of ["availability", "contactPreference"])
+  if (opportunities?.[key] != null && typeof opportunities[key] !== "string")
+    fail("personalDetails.json", `${key} must be text or null`);
 if (!personal?.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(personal.email))
   fail("personalDetails.json", "provide a valid email");
 if (errors.length) {
