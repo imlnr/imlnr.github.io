@@ -59,6 +59,7 @@ Copy an existing project object, give it a unique `id` and `slug`, and edit its 
 - `visual: "learning"` or `"automation"` uses a labeled concept illustration. Its text lives in `presentationDetails.json`.
 - Image projects can include a `preview` object with `detailTitle`, `detailDescription`, `detailAlt`, and `detailPosition` (`"folders"` or `"center"`) to show an enlarged detail beside the original screenshot. This uses the same source image. Remove `preview` for a single overview image.
 - `links` holds objects with `label` and `url`. Use `[]` when a project has no public links.
+- Check that each destination actually belongs to the project before adding it. A successful HTTP response alone does not verify this: check repository contents and watch a video's content, including its title and creator. Omit unconfirmed links instead of guessing a URL.
 - `overview`, `challenge`, `contributions`, `decisions`, `outcome`, and `note` populate its expandable details. `decisions` can be `[]` and `note` can be an empty string.
 - Remove the entire object to remove a project. Keep slugs unique; they identify project cards and details within the page.
 
@@ -80,6 +81,8 @@ Additional optional arrays:
 - `media`: `{ "kind": "image", "src": "/images/projects/example.webp", "alt": "What the screenshot shows", "caption": "Screen and context" }`. `kind: "video"` supports a local/HTTPS video file with native playback controls. Supply captioned recordings when audio conveys information.
 - `architecture`: `{ "label": "Application layer", "detail": "Its responsibility" }`. These appear as a clearly labelled conceptual overview, not a production architecture claim.
 - Existing YouTube project links also get a click-to-load walkthrough. No video iframe is requested until the visitor chooses to load it.
+
+Link review (2026-12-05): all five project repositories were publicly accessible, and each project's live-site address matched its repository metadata. SkyDrive's previous YouTube destination was an unrelated hand-gesture video; it was removed along with the recorded-demo claim. The SkyDrive button now uses the live site documented in its repository. LinkedIn and LeetCode restrict automated access, so their existing profile links were retained rather than classified as broken.
 
 After adding or replacing images, run `npm run prepare:assets` or restart the dev server. The command creates responsive WebP variants and their manifest, compresses the local fonts to WOFF2, and generates a 1200×630 social sharing card from personal details. It also runs automatically before development and production builds. Keep the original fonts and their licenses. Generated files live in `public/images/generated/`, `src/generated/imageManifest.json`, `public/fonts/*.woff2`, and `public/images/social-card.png`; edit the source assets/config rather than these outputs.
 

@@ -143,8 +143,8 @@
           "url": "https://github.com/imlnr/mysky-drive"
         },
         {
-          "label": "Watch demo",
-          "url": "https://youtu.be/NOm-3MynPLE"
+          "label": "Live site",
+          "url": "https://skydrive-six.vercel.app/"
         }
       ],
       "overview": "A full-stack cloud file management project inspired by the organization and navigation of Google Drive.",
@@ -164,7 +164,7 @@
           "description": "The project combines interface development with backend services and data management."
         }
       ],
-      "outcome": "A working file-management project with a public source repository and a recorded demonstration.",
+      "outcome": "A file-management project with a public source repository and a deployed web application.",
       "note": "",
       "preview": {
         "detailTitle": "Files, with a place to belong.",
